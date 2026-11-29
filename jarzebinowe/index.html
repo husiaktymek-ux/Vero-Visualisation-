@@ -90,13 +90,10 @@ footer .logo img{height:36px}
 .st{display:inline-flex;align-items:center;gap:8px;font-size:13px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .dot.res{background:#B0ACA1}
-#plan{padding:clamp(40px,4vw,64px) 0 clamp(24px,2.5vw,36px)}
-#plan .head{margin-bottom:24px}
+#plan{padding-bottom:clamp(24px,2.5vw,36px)}
 #domy{padding-top:clamp(24px,2.5vw,36px)}
-.map-box{width:min(100%,1440px,max(860px,calc((var(--vh) * 100 - 210px) * 2.09)));margin:0 auto}
-.map-scroll{overflow:hidden}
-.map-frame{position:relative;width:100%;aspect-ratio:2.09/1;overflow:hidden}
-.map{position:relative;width:100%;overflow:hidden;transform:translateY(-10.5%)}
+.map-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.map{position:relative;min-width:720px;overflow:hidden}
 .map>img{width:100%;height:auto;aspect-ratio:16/9;display:block}
 .map svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .map polygon{fill:rgba(255,255,255,0);cursor:pointer;stroke:transparent;stroke-width:4px;transition:fill .3s,stroke .3s}
@@ -185,10 +182,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
  .logo img{height:36px}
  .shot:first-child,.shot:nth-child(3){transform-origin:50% 50% !important}
  .shot:first-child img,.shot:nth-child(3) img{object-fit:cover;object-position:50% 50% !important}
- .map-box{width:100%}
  .map-scroll{overflow:visible;margin:0 calc(-1 * var(--m))}
- .map-frame{aspect-ratio:auto;overflow:visible}
- .map{min-width:0;width:100%;transform:none}
+ .map{min-width:0;width:100%}
  .map polygon{stroke-width:6px}
  .hs{width:26px;height:26px;min-height:0;padding:0;justify-content:center;gap:0;font-size:11px;font-weight:700;border:1.5px solid #fff;background:var(--acc);color:#fff}
  .hs .dot,.hs small{display:none !important}
@@ -280,9 +275,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 
 <section class="sec" id="plan" style="background:var(--warm)">
 <div class="wrap">
-<div class="map-box">
 <div class="head"><div><p class="k">Plan osiedla</p><h2 class="h2" style="margin-top:12px">Wybierz <em>działkę</em></h2></div><p>Kliknij dom na wizualizacji, żeby zobaczyć jego cenę i kartę domu. Budynek 1 jest najbliżej, budynek 3 najdalej.</p></div>
-<div class="map-scroll"><div class="map-frame"><div class="map" id="map">
+<div class="map-scroll"><div class="map" id="map">
 <img src="gemini2.jfif" alt="Osiedle Jarzębinowe z lotu ptaka: trzy budynki bliźniacze, sześć domów z ogrodami od strony łąki">
 <svg viewBox="0 0 2000 1125" preserveAspectRatio="none" aria-hidden="true">
 <polygon data-go="1A" class="status-dost" points="2000,556.3 1998.8,555.3 1781.7,499.4 1779.6,499.9 1721.8,566.7 1577.8,528.3 1506.4,708.6 1498.6,825.3 1421.9,913.7 1745.8,1015.6 1757.9,1018.8 1999,683.1 2000,679.8" />
@@ -292,9 +286,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 <polygon data-go="3A" class="status-rez" points="290.8,558 545.3,638.4 726.2,499.6 725.6,483.3 799.7,320.3 918.5,351.8 990,297.2 991.1,295.6 757.6,235.7 664.1,300.4 619.4,272.5 454.3,228.4 379.7,384.5 388.6,490.7" />
 <polygon data-go="3B" class="status-dost" points="454.3,228.4 536.3,178.4 757.1,235.7 664.1,299.8 619.4,272 454.3,228.4 296.1,186.4 221.4,338.3 225.1,373.5 51.1,482.8 287.7,557.4 291.4,557.4 388.1,490.7 379.2,384.5" />
 </svg>
-</div></div></div>
+</div></div>
 <p class="k" style="margin-top:14px">Wizualizacja poglądowa. Położenie punktów orientacyjne.</p>
-</div>
 </div>
 </section>
 
