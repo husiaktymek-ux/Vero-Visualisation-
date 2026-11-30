@@ -180,8 +180,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
  .rail{display:none}
  .logo{font-size:22px;gap:8px}
  .logo img{height:36px}
- .shot:first-child,.shot:nth-child(3){transform-origin:50% 50% !important}
- .shot:first-child img,.shot:nth-child(3) img{object-fit:cover;object-position:50% 50% !important}
+ .shot:first-child,.shot:nth-child(3),.shot:nth-child(4){transform-origin:50% 50% !important}
+ .shot:first-child img,.shot:nth-child(3) img,.shot:nth-child(4) img{object-fit:cover;object-position:50% 50% !important}
  .map-scroll{overflow:visible;margin:0 calc(-1 * var(--m))}
  .map{min-width:0;width:100%}
  .map polygon{stroke-width:6px}
@@ -241,7 +241,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 <div class="shot" data-o="49% 52%" data-z="1.9"><picture><source media="(max-width: 860px)" srcset="goratelefon.jfif"><img src="gemini2.jfif" alt="Osiedle Jarzębinowe z lotu ptaka: trzy budynki bliźniacze przy ulicy, za nimi łąka"></picture></div>
 <div class="shot" data-o="47% 66%" data-z="2.4"><picture><source media="(max-width: 860px)" srcset="front2bTEL.jfif"><img src="front.jfif" alt="Wejście do budynku od ulicy, drzewka jarzębiny przy ścieżkach"></picture></div>
 <div class="shot" data-o="40% 55%" data-z="1.35"><picture><source media="(max-width: 860px)" srcset="telefonsalon.jfif"><img src="S%C5%82oneczny%20salon%20z%20kuchni%C4%85%20i%20schodami.jfif" alt="Salon z jadalnią, kuchnią i schodami na poddasze"></picture></div>
-<div class="shot" data-o="43% 52%" data-z="2.1"><img src="widok.jfif" alt="Widok z kuchni na salon i ogród, za oknem łąka i las"></div>
+<div class="shot" data-o="43% 52%" data-z="2.1"><picture><source media="(max-width: 860px)" srcset="telefonwidok.jfif"><img src="widok.jfif" alt="Widok z kuchni na salon i ogród, za oknem łąka i las"></picture></div>
 <div class="shot" data-o="45% 70%" data-z="1.25"><img src="ogród.jfif" alt="Ogród i taras od południa"></div>
 <div class="shade"></div>
 <div class="hero" id="hero">
@@ -368,7 +368,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 <p class="k">Kontakt</p>
 <h2 class="h2" style="margin-top:12px">Przyjedź <em>zobaczyć</em> działki</h2>
 <p style="color:#45473F;margin-top:18px">Pokażemy działki na miejscu i odpowiemy na pytania o standard, terminy i finansowanie.</p>
-<a href="tel:+46516039359" class="tel">+46 516 039 359</a>
+<a href="tel:+48516039359" class="tel">+48 516 039 359</a>
 <p class="info">pon.–sob. 8:00–18:00</p>
 </div>
 <form id="form">
@@ -386,7 +386,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 </div>
 </section>
 
-<div class="sticky" id="sticky"><a href="tel:+46516039359" class="btn call" aria-label="Zadzwoń: +46 516 039 359"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a href="#kontakt" class="btn fill">Zapytaj o dom</a></div>
+<div class="sticky" id="sticky"><a href="tel:+48516039359" class="btn call" aria-label="Zadzwoń: +48 516 039 359"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a href="#kontakt" class="btn fill">Zapytaj o dom</a></div>
 
 <script>
 {
@@ -409,7 +409,7 @@ const houses=[
  {id:'3B',x:17,y:30,price:'929 000 zł',m2:'7 783,83 zł/m²',free:true,note:'Skrajny od wschodu, widok na łąkę'}];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sel=document.getElementById('h'), tb=document.querySelector('#pt tbody'), map=document.getElementById('map');
-const card=id=>`Jarzebinowe_karta_domu_${id}.pdf`;
+const card=id=>`nowa%20karta${id}.pdf`;
 tb.innerHTML=houses.map(h=>`<tr id="dom-${h.id}"><td><span class="id">${h.id}</span></td><td data-m>119,35 m²</td><td data-m>ok. 371 m²</td><td><span class="pr">${h.price}</span></td><td class="k">${h.m2}</td><td><span class="st"><i class="dot${h.free?'':' res'}"></i>${h.free?'Wolny':'Rezerwacja'}</span>${h.note?`<span class="k" style="display:block">${h.note}</span>`:''}</td><td><span class="acts"><a class="btn dark-b" href="${card(h.id)}" target="_blank" rel="noopener">Karta domu (PDF)</a><a class="btn fill" href="#kontakt" data-h="${h.id}">Zapytaj</a></span></td></tr>`).join('');
 map.insertAdjacentHTML('beforeend',houses.map(h=>`<button type="button" class="hs${h.free?'':' res'}" style="left:${h.x}%;top:${h.y}%" data-go="${h.id}" aria-label="Dom ${h.id}, ${h.free?'wolny':'rezerwacja'}, ${h.price}"><i class="dot${h.free?'':' res'}"></i>${h.id}<small>${h.price}</small></button>`).join(''));
 map.addEventListener('mouseover',e=>{const b=e.target.closest('[data-go]');map.querySelectorAll('.hov').forEach(el=>el.classList.remove('hov'));if(b)map.querySelectorAll(`[data-go="${b.dataset.go}"]`).forEach(el=>el.classList.add('hov'))});
