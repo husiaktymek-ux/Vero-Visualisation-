@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Jarzębinowe — domy w zabudowie bliźniaczej, Mikołów-Mokre</title>
 <link rel="icon" type="image/png" href="logojarzeb%20(1).png">
 <link rel="apple-touch-icon" href="logojarzeb%20(1).png">
@@ -71,6 +72,7 @@ footer .logo img{height:36px}
 .shade{position:absolute;inset:0;background:rgba(16,18,14,.34);pointer-events:none}
 #journey .cap,#journey .hero{text-shadow:0 1px 18px rgba(0,0,0,.35)}
 .hero{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--m) clamp(28px,calc(var(--vh) * 6),64px)}
+.demo-tag{font-size:13px;letter-spacing:.02em;opacity:.8;margin-bottom:14px}
 .hero h1{font-family:'Inter Tight',sans-serif;font-weight:400;font-size:clamp(56px,13vw,200px);line-height:.82;letter-spacing:-.06em}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:22px}
 .hero-row p{font-size:clamp(18px,2vw,24px);max-width:520px;line-height:1.3}
@@ -194,15 +196,18 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .consent input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:1px 0 0}
 .sent{background:#fff;padding:18px;display:none}
 .sent.on{display:block}
-footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40px;flex-wrap:wrap;padding:40px 0 56px;font-size:13px;color:var(--mut)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:40px 0 56px;font-size:13px;color:var(--mut)}
+footer .credit{color:var(--ink);white-space:nowrap}
+footer .credit a{text-decoration:underline;text-underline-offset:3px}
+footer .credit a:hover{color:var(--acc)}
 .sticky{display:none}
 @media (max-width:860px){
  .links{display:none}
  .rail{display:none}
  .logo{font-size:22px;gap:8px}
  .logo img{height:36px}
- .shot:first-child,.shot:nth-child(3),.shot:nth-child(4){transform-origin:50% 50% !important}
- .shot:first-child img,.shot:nth-child(3) img,.shot:nth-child(4) img{object-fit:cover;object-position:50% 50% !important}
+ .shot:first-child,.shot:nth-child(3),.shot:nth-child(4),.shot:nth-child(5){transform-origin:50% 50% !important}
+ .shot:first-child img,.shot:nth-child(3) img,.shot:nth-child(4) img,.shot:nth-child(5) img{object-fit:cover;object-position:50% 50% !important}
  .map-scroll{overflow:visible;margin:0 calc(-1 * var(--m))}
  .map{min-width:0;width:100%}
  .map polygon{stroke-width:6px}
@@ -259,13 +264,14 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 
 <section class="track" id="journey" aria-label="Spacer po inwestycji">
 <div class="stage">
-<div class="shot" data-o="49% 52%" data-z="1.9"><picture><source media="(max-width: 860px)" type="image/webp" srcset="img/osiedle-mob-640.webp 640w, img/osiedle-mob-1080.webp 1080w" sizes="100vw"><img src="img/osiedle-1440.webp" srcset="img/osiedle-800.webp 800w, img/osiedle-1440.webp 1440w, img/osiedle-2200.webp 2200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Osiedle Jarzębinowe z lotu ptaka: trzy budynki bliźniacze przy ulicy, za nimi łąka" fetchpriority="high" decoding="async"></picture></div>
-<div class="shot" data-o="47% 66%" data-z="2.4"><picture><source media="(max-width: 860px)" type="image/webp" srcset="img/wejscie-mob-640.webp 640w, img/wejscie-mob-1080.webp 1080w" sizes="100vw"><img src="img/wejscie-1440.webp" srcset="img/wejscie-800.webp 800w, img/wejscie-1440.webp 1440w, img/wejscie-2200.webp 2200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Wejście do budynku od ulicy, drzewka jarzębiny przy ścieżkach" fetchpriority="low" decoding="async"></picture></div>
-<div class="shot" data-o="40% 55%" data-z="1.35"><picture><source media="(max-width: 860px)" type="image/webp" srcset="img/salon-mob-640.webp 640w, img/salon-mob-1080.webp 1080w" sizes="100vw"><img src="img/salon-1440.webp" srcset="img/salon-800.webp 800w, img/salon-1440.webp 1440w, img/salon-2200.webp 2200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Salon z jadalnią, kuchnią i schodami na poddasze" fetchpriority="low" decoding="async"></picture></div>
-<div class="shot" data-o="43% 52%" data-z="2.1"><picture><source media="(max-width: 860px)" type="image/webp" srcset="img/widok-mob-640.webp 640w, img/widok-mob-1080.webp 1080w" sizes="100vw"><img src="img/widok-1440.webp" srcset="img/widok-800.webp 800w, img/widok-1440.webp 1440w, img/widok-2200.webp 2200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Widok z kuchni na salon i ogród, za oknem łąka i las" fetchpriority="low" decoding="async"></picture></div>
-<div class="shot" data-o="45% 70%" data-z="1.25"><img src="img/ogrod-1440.webp" srcset="img/ogrod-800.webp 800w, img/ogrod-1440.webp 1440w, img/ogrod-2200.webp 2200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Ogród i taras od południa" fetchpriority="low" decoding="async"></div>
+<div class="shot" data-o="49% 52%" data-z="1.9"><picture><source media="(max-width: 860px)" type="image/webp" srcset="osiedle-mob-640.webp 640w, osiedle-mob-1080.webp 1080w" sizes="100vw"><img src="osiedle-1440.webp" srcset="osiedle-800.webp 800w, osiedle-1440.webp 1440w, osiedle-2200.webp 2200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Osiedle Jarzębinowe z lotu ptaka: trzy budynki bliźniacze przy ulicy, za nimi łąka" fetchpriority="high" decoding="async"></picture></div>
+<div class="shot" data-o="47% 66%" data-z="2.4"><picture><source media="(max-width: 860px)" type="image/webp" srcset="wejscie-mob-640.webp 640w, wejscie-mob-1080.webp 1080w" sizes="100vw"><img src="wejscie-1440.webp" srcset="wejscie-800.webp 800w, wejscie-1440.webp 1440w, wejscie-2200.webp 2200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Wejście do budynku od ulicy, drzewka jarzębiny przy ścieżkach" fetchpriority="low" decoding="async"></picture></div>
+<div class="shot" data-o="40% 55%" data-z="1.35"><picture><source media="(max-width: 860px)" type="image/webp" srcset="salon-mob-640.webp 640w, salon-mob-1080.webp 1080w" sizes="100vw"><img src="salon-1440.webp" srcset="salon-800.webp 800w, salon-1440.webp 1440w, salon-2200.webp 2200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Salon z jadalnią, kuchnią i schodami na poddasze" fetchpriority="low" decoding="async"></picture></div>
+<div class="shot" data-o="43% 52%" data-z="2.1"><picture><source media="(max-width: 860px)" type="image/webp" srcset="widok-mob-640.webp 640w, widok-mob-1080.webp 1080w" sizes="100vw"><img src="widok-1440.webp" srcset="widok-800.webp 800w, widok-1440.webp 1440w, widok-2200.webp 2200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Widok z kuchni na salon i ogród, za oknem łąka i las" fetchpriority="low" decoding="async"></picture></div>
+<div class="shot" data-o="45% 70%" data-z="1.25"><picture><source media="(max-width: 860px)" srcset="ogrodtelefon.jfif"><img src="ogrod-1440.webp" srcset="ogrod-800.webp 800w, ogrod-1440.webp 1440w, ogrod-2200.webp 2200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Ogród i taras od południa" fetchpriority="low" decoding="async"></picture></div>
 <div class="shade"></div>
 <div class="hero" id="hero">
+<p class="demo-tag">Projekt koncepcyjny strony inwestycji · prezentacja pokazowa</p>
 <h1>Jarzębinowe</h1>
 <div class="hero-row"><p>Sześć domów <em>pod lasem</em>, miasto <em>pod ręką.</em> Mikołów-Mokre, od 879 000 zł.</p><div class="hint"><i></i>Przewiń, aby wejść do domu</div></div>
 </div>
@@ -279,7 +285,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 </section>
 
 <section class="sec vband" id="inwestycja">
-<video class="vbg" id="vbg" autoplay muted loop playsinline preload="metadata" poster="img/osiedle-800.webp" aria-hidden="true"><source src="film.mp4" type="video/mp4"></video>
+<video class="vbg" id="vbg" muted loop playsinline preload="none" poster="osiedle-1440.webp" aria-hidden="true"><source data-src="film.mp4" type="video/mp4"></video>
 <div class="vshade"></div>
 <div class="wrap" style="position:relative">
 <div class="intro">
@@ -298,7 +304,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 <div class="wrap">
 <div class="head"><div><p class="k">Plan osiedla</p><h2 class="h2" style="margin-top:12px">Wybierz <em>działkę</em></h2></div><p>Kliknij dom na wizualizacji, żeby zobaczyć jego cenę i kartę domu. Budynek 1 jest najbliżej, budynek 3 najdalej.</p></div>
 <div class="map-scroll"><div class="map" id="map">
-<img src="img/osiedle-1440.webp" srcset="img/osiedle-800.webp 800w, img/osiedle-1440.webp 1440w, img/osiedle-2200.webp 2200w" sizes="100vw" alt="Osiedle Jarzębinowe z lotu ptaka: trzy budynki bliźniacze, sześć domów z ogrodami od strony łąki" loading="lazy" decoding="async">
+<img src="osiedle-1440.webp" srcset="osiedle-800.webp 800w, osiedle-1440.webp 1440w, osiedle-2200.webp 2200w" sizes="100vw" alt="Osiedle Jarzębinowe z lotu ptaka: trzy budynki bliźniacze, sześć domów z ogrodami od strony łąki" loading="lazy" decoding="async">
 <svg viewBox="0 0 2000 1125" preserveAspectRatio="none" aria-hidden="true">
 <polygon data-go="1A" class="status-dost" points="2000,556.3 1998.8,555.3 1781.7,499.4 1779.6,499.9 1721.8,566.7 1577.8,528.3 1506.4,708.6 1498.6,825.3 1421.9,913.7 1745.8,1015.6 1757.9,1018.8 1999,683.1 2000,679.8" />
 <polygon data-go="1B" class="status-dost" points="1779.6,498.9 1502.5,427.4 1437.9,490.5 1372.7,473.7 1316.6,610.9 1110.1,815.4 1421.3,913.7 1498,825.3 1505.9,708.6 1576.7,528.9 1577.8,527.8 1581.4,528.3 1721.8,566.2 1775.9,504.1" />
@@ -357,7 +363,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 </ol>
 </div>
 <div class="rt-plan">
-<img src="img/parter-1400.webp" srcset="img/parter-800.webp 800w, img/parter-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 60vw" alt="Przekrój 3D parteru domu: wejście, hol, kuchnia z wyspą, salon z jadalnią i taras" loading="lazy" decoding="async">
+<img src="parter-1400.webp" srcset="parter-800.webp 800w, parter-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 60vw" alt="Przekrój 3D parteru domu: wejście, hol, kuchnia z wyspą, salon z jadalnią i taras" loading="lazy" decoding="async">
 <svg viewBox="0 0 1000 750" aria-hidden="true">
 <path id="rtPath" d="M392 82 C400 140 430 170 432 200 C434 250 330 270 300 300 C270 330 360 360 440 370 C520 380 560 410 575 440 C590 470 640 500 660 520 C690 560 740 590 790 620" fill="none" stroke="#2F4A35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="rt-pin"><circle cx="392" cy="82" r="11" fill="#2F4A35"/><circle cx="392" cy="82" r="22" fill="none" stroke="#2F4A35" stroke-width="2" opacity=".4"/></g>
@@ -374,9 +380,9 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 <div class="wrap">
 <div class="head"><div><p class="k">Wnętrza i ogród</p><h2 class="h2" style="margin-top:12px">Światło <em>od południa</em></h2></div><p>Wizualizacje mają charakter poglądowy. Zieleń pokazano ok. 2–3 lata po oddaniu osiedla.</p></div>
 <div class="gal">
-<div class="frame a"><img src="img/widok-1440.webp" srcset="img/widok-800.webp 800w, img/widok-1440.webp 1440w, img/widok-2200.webp 2200w" sizes="(max-width: 860px) 800px, 88vw" alt="Widok z kuchni przez salon na ogród, łąkę i las" loading="lazy" decoding="async"></div>
-<div class="frame b"><img src="img/salon-1440.webp" srcset="img/salon-800.webp 800w, img/salon-1440.webp 1440w, img/salon-2200.webp 2200w" sizes="(max-width: 860px) 540px, 43vw" alt="Salon z kuchnią i schodami" loading="lazy" decoding="async"></div>
-<div class="frame c"><img src="img/wejscie-1440.webp" srcset="img/wejscie-800.webp 800w, img/wejscie-1440.webp 1440w, img/wejscie-2200.webp 2200w" sizes="(max-width: 860px) 540px, 43vw" alt="Ulica Jarzębinowa, osiedle od strony ulicy" loading="lazy" decoding="async"></div>
+<div class="frame a"><img src="widok-1440.webp" srcset="widok-800.webp 800w, widok-1440.webp 1440w, widok-2200.webp 2200w" sizes="(max-width: 860px) 800px, 88vw" alt="Widok z kuchni przez salon na ogród, łąkę i las" loading="lazy" decoding="async"></div>
+<div class="frame b"><img src="salon-1440.webp" srcset="salon-800.webp 800w, salon-1440.webp 1440w, salon-2200.webp 2200w" sizes="(max-width: 860px) 540px, 43vw" alt="Salon z kuchnią i schodami" loading="lazy" decoding="async"></div>
+<div class="frame c"><img src="wejscie-1440.webp" srcset="wejscie-800.webp 800w, wejscie-1440.webp 1440w, wejscie-2200.webp 2200w" sizes="(max-width: 860px) 540px, 43vw" alt="Ulica Jarzębinowa, osiedle od strony ulicy" loading="lazy" decoding="async"></div>
 </div>
 <div class="capline"><div><b>Widok na ogród i las</b><p>Duże przeszklenia od południa, drzwi przesuwne 3,6 m na taras.</p></div><div><b>ul. Jarzębinowa</b><p>Spokojna ulica z domami jednorodzinnymi, dojazd drogą asfaltową.</p></div></div>
 </div>
@@ -393,17 +399,21 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px 40
 <p class="info">pon.–sob. 8:00–18:00</p>
 </div>
 <form id="form">
-<div class="sent" id="sent">Dziękujemy. To wersja demonstracyjna strony — formularz nie wysyła jeszcze wiadomości.</div>
+<div class="sent" id="sent">To projekt koncepcyjny strony inwestycji — formularz ma charakter poglądowy i nie wysyła ani nie zapisuje żadnych danych.</div>
 <div class="f"><label for="n">Imię i nazwisko</label><input id="n" autocomplete="name" required></div>
 <div class="f"><label for="m">E-mail</label><input id="m" type="email" autocomplete="email" required></div>
 <div class="f"><label for="t">Telefon (opcjonalnie)</label><input id="t" type="tel" autocomplete="tel"></div>
 <div class="f"><label for="h">Dom</label><select id="h"><option value="">Dowolny</option></select></div>
 <div class="f full"><label for="w">Wiadomość</label><textarea id="w" rows="4" placeholder="Np. kiedy możemy obejrzeć działkę?"></textarea></div>
-<label class="consent"><input type="checkbox" required><span>Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie.</span></label>
+<label class="consent"><input type="checkbox" required><span>Przykładowa zgoda RODO — to projekt koncepcyjny strony, formularz nie przesyła ani nie przetwarza danych osobowych.</span></label>
 <div><button class="btn fill" type="submit" style="min-height:54px;padding:0 30px">Wyślij zapytanie →</button></div>
 </form>
 </div>
-<footer><span class="logo" aria-label="Jarzębinowe"><img src="logojarzeb%20(1).png" alt="" aria-hidden="true"><span aria-hidden="true">Jarzęb<span class="j-i">ı</span>nowe</span></span><span>Wizualizacje mają charakter poglądowy i nie stanowią oferty w rozumieniu Kodeksu cywilnego.</span></footer>
+<footer>
+<span class="logo" aria-label="Jarzębinowe"><img src="logojarzeb%20(1).png" alt="" aria-hidden="true"><span aria-hidden="true">Jarzęb<span class="j-i">ı</span>nowe</span></span>
+<span>Projekt koncepcyjny strony inwestycji — nie jest to oficjalna strona sprzedaży, a wizualizacje i ceny mają charakter poglądowy.</span>
+<span class="credit">Strona i wizualizacje: <a href="https://veroviz.studio" target="_blank" rel="noopener">Vero Visualisation</a></span>
+</footer>
 </div>
 </section>
 
@@ -441,7 +451,23 @@ sel.innerHTML+=houses.map(h=>`<option value="${h.id}">${h.id}</option>`).join(''
 document.getElementById('free').textContent=houses.filter(h=>h.free).length+' z 6';
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').classList.add('on')});
 
-if(reduce){const vb=document.getElementById('vbg');vb.removeAttribute('autoplay');vb.pause()}
+const vb=document.getElementById('vbg');
+if(!reduce&&vb){
+ let vLoaded=false;
+ const loadAndPlay=()=>{
+  if(!vLoaded){
+   const s=vb.querySelector('source[data-src]');
+   if(s){s.src=s.dataset.src;s.removeAttribute('data-src');vb.load()}
+   vLoaded=true;
+  }
+  const pl=vb.play();if(pl&&pl.catch)pl.catch(()=>{});
+ };
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(es=>{
+   es.forEach(e=>{if(e.isIntersecting)loadAndPlay();else if(vLoaded)vb.pause()});
+  },{threshold:0.01}).observe(vb);
+ }else loadAndPlay();
+}
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-lockedH))};
