@@ -3,42 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vero Visualisation — Wizualizacje 3D Premium</title>
-  <!-- Ikona dla zwykłych przeglądarek -->
-<link rel="icon" type="image/png" href="favicon.png">
+  <title>Vero Visualisation — Wizualizacje 3D i Strony WWW dla Deweloperów</title>
 
-<!-- Ikona specjalnie pod iOS / iPhone (to ona odpowiada za ten widok kart) -->
-<link rel="apple-touch-icon" href="favicon.png">
+  <!-- Ikony -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="icon" sizes="192x192" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="logo-google.png">
 
-<!-- Ikona pod Androida / duża rozdzielczość -->
-<link rel="icon" sizes="192x192" href="favicon.png">
-  <meta name="description" content="Studio wizualizacji architektonicznych premium. Tworzymy fotorealistyczne wizualizacje wnętrz, elewacji i animacje 3D dla deweloperów i architektów w całej Polsce." />
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta name="description" content="Kompleksowe pakiety na start sprzedaży dla deweloperów: fotorealistyczne wizualizacje 3D, interaktywna strona inwestycji, karty lokali PDF oraz elementy wymagane ustawą o jawności cen." />
 
-<link rel="icon" type="image/png" sizes="192x192" href="logo-google.png">
-  
-  <!-- TU WKLEJ KOD GOOGLE ADS / GA4 (Zaraz przed zamknięciem sekcji head) -->
-<!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18132232207"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
-    // Tu wklejasz kod z Analytics (GA4)
-    gtag('config', 'G-MMKPPR2ZC5'); 
-    
-    // Tu wklejasz kod z Ads
+    gtag('config', 'G-MMKPPR2ZC5');
     gtag('config', 'AW-18132232207');
   </script>
- <!-- Tagi Open Graph (Podgląd linków na Social Media) -->
-<meta property="og:title" content="Vero Visualisation — Wizualizacje 3D Premium" />
-<meta property="og:description" content="Studio wizualizacji architektonicznych premium. Tworzymy fotorealistyczne wizualizacje wnętrz, elewacji i animacje 3D." />
-<meta property="og:image" content="https://www.veroviz.studio/detal-onyks.jpg" />
-<meta property="og:url" content="https://www.veroviz.studio/" />
-<meta property="og:type" content="website" />
 
-
+  <!-- Tagi Open Graph -->
+  <meta property="og:title" content="Vero Visualisation — Start Sprzedaży dla Deweloperów" />
+  <meta property="og:description" content="Wizualizacje 3D inwestycji, karty lokali PDF i dedykowane strony WWW z interaktywnym planem oraz tabelą cen." />
+  <meta property="og:image" content="https://www.veroviz.studio/w%206%20p(1).jpg" />
+  <meta property="og:url" content="https://www.veroviz.studio/" />
+  <meta property="og:type" content="website" />
 
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -50,9 +40,14 @@
     tailwind.config = {
       theme: {
         extend: {
+          colors: {
+            paper: '#fafaf8',
+            ink: '#0a0a09',
+            smoke: '#9a9990',
+          },
           fontFamily: {
-            serif:  ['Cormorant', 'Cormorant Garamond', 'Georgia', 'serif'],
-            sans:   ['Jost', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant', 'Cormorant Garamond', 'Georgia', 'serif'],
+            sans:  ['Jost', 'system-ui', 'sans-serif'],
           },
         }
       }
@@ -61,10 +56,10 @@
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- html { 
-      scroll-behavior: smooth; 
-      overflow-x: hidden; 
-      max-width: 100vw; 
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100vw;
     }
     body {
       background-color: #fafaf8;
@@ -86,12 +81,7 @@
       body { cursor: auto !important; }
       .cur-dot, .cur-ring { display: none !important; }
     }
-      /* ─── Ukrywanie paska przewijania w sliderze ─── */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .cursor-grab { cursor: grab !important; }
-    .cursor-grabbing { cursor: grabbing !important; }
-   
+
     /* ─── Section label ─── */
     .section-label {
       display:flex;align-items:center;gap:14px;
@@ -101,6 +91,8 @@
     .section-label::before {
       content:'';display:block;width:28px;height:1px;background:#9a9990;flex-shrink:0;
     }
+    .section-label-light { color:#e8e7e2; }
+    .section-label-light::before { background:#e8e7e2; }
 
     /* ─── Rule & Reveal ─── */
     .rule { width:100%;height:1px;background:rgba(10,10,9,.1); }
@@ -111,7 +103,7 @@
     .reveal.visible { opacity:1;transform:translateY(0); }
 
     /* ─── CTA button ─── */
-.btn-cta {
+    .btn-cta {
       display:inline-flex;align-items:center;gap:14px;
       background:#0a0a09;color:#fafaf8;
       font-family:'Jost',sans-serif;font-weight:500;
@@ -122,20 +114,58 @@
       cursor:none;
       border:1px solid #0a0a09;
     }
-    .btn-cta:hover { 
+    .btn-cta:hover {
       background:#1c1c1a;
       gap:24px;
-      box-shadow:0 12px 40px rgba(10,10,9,.14); 
+      box-shadow:0 12px 40px rgba(10,10,9,.14);
       transform: scale(1.03);
     }
+
     /* ─── Service card ─── */
     .service-card {
-      border-top:1px solid rgba(10,10,9,.1);
-      padding:40px 28px 40px 0;
+      border-top:1px solid rgba(10,10,9,.12);
+      padding:36px 24px 36px 0;
       transition:background .35s;
       cursor:default;
     }
     .service-card:hover { background:rgba(10,10,9,.018); }
+
+    /* ─── Mockup Frames (Case Study) ─── */
+    .browser-frame {
+      border:1px solid rgba(10,10,9,.14);
+      background:#ffffff;
+      box-shadow:0 20px 60px rgba(10,10,9,.06);
+    }
+    .browser-bar {
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 18px;
+      border-bottom:1px solid rgba(10,10,9,.08);
+      background:#fafaf8;
+    }
+    .phone-frame {
+      border:1px solid rgba(10,10,9,.18);
+      border-radius:28px;
+      padding:10px;
+      background:#ffffff;
+      box-shadow:0 16px 44px rgba(10,10,9,.06);
+    }
+    .phone-screen {
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid rgba(10,10,9,.08);
+      background:#f2f2ef;
+      aspect-ratio:9 / 19.5;
+    }
+
+    /* ─── PageSpeed Ring ─── */
+    .ps-ring {
+      width:78px;height:78px;border-radius:50%;
+      border:2px solid #0a0a09;
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Cormorant',serif;font-size:28px;font-weight:500;
+      margin:0 auto 14px;
+      background:#fafaf8;
+    }
 
     /* ─── Forms & Footer ─── */
     .form-field {
@@ -183,21 +213,22 @@
     <a href="#hero" class="flex items-center gap-3 cursor-none relative z-50">
       <div class="flex flex-col leading-none">
         <span style="font-family:'Cormorant',serif;font-weight:600;font-size:15px;letter-spacing:.18em;text-transform:uppercase;">Vero Visualisation</span>
-        <span style="font-family:'Jost',sans-serif;font-weight:200;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#9a9990;margin-top:2px;">Wizualizacje 3D Premium</span>
+        <span style="font-family:'Jost',sans-serif;font-weight:200;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#9a9990;margin-top:2px;">Studio dla Deweloperów</span>
       </div>
     </a>
 
     <!-- Desktop Nav -->
     <nav class="nav-desktop flex items-center gap-10">
       <a href="tel:+48516039359" class="footer-link" style="color:#0a0a09; font-weight:400;">+48 516 039 359</a>
-      <a href="#portfolio" class="footer-link">Portfolio</a>
-      <a href="#cennik"  class="footer-link">Cennik</a>
+      <a href="#case-study" class="footer-link">Case Study</a>
+      <a href="#zakres" class="footer-link">Zakres</a>
+      <a href="#cennik" class="footer-link">Pakiety</a>
       <a href="#kontakt" class="footer-link">Kontakt</a>
-      <a href="#cennik" class="btn-cta" style="padding:12px 24px;font-size:12px;">Darmowa wycena →</a>
+      <a href="https://www.veroviz.studio/jarzebinowe/" target="_blank" rel="noopener" class="btn-cta" style="padding:12px 24px;font-size:12px;">Otwórz demo ↗</a>
     </nav>
 
     <!-- Mobile Hamburger Button -->
-    <button id="hamburgerBtn" class="md:hidden relative z-50 w-8 h-6 flex flex-col justify-between items-end p-1 focus:outline-none hamburger">
+    <button id="hamburgerBtn" class="md:hidden relative z-50 w-8 h-6 flex flex-col justify-between items-end p-1 focus:outline-none hamburger" aria-label="Menu">
       <span class="hamburger-line line-1 w-full h-[1px] bg-ink block"></span>
       <span class="hamburger-line line-2 w-3/4 h-[1px] bg-ink block"></span>
       <span class="hamburger-line line-3 w-full h-[1px] bg-ink block"></span>
@@ -206,317 +237,428 @@
 
   <!-- MOBILE FULLSCREEN MENU -->
   <div id="mobileMenu" class="fixed inset-0 z-40 bg-paper flex flex-col items-center justify-center gap-10 md:hidden">
-    <a href="#portfolio" class="mobile-link text-3xl font-serif tracking-widest uppercase">Portfolio</a>
-    <a href="#cennik" class="mobile-link text-3xl font-serif tracking-widest uppercase">Cennik</a>
+    <a href="#case-study" class="mobile-link text-3xl font-serif tracking-widest uppercase">Case Study</a>
+    <a href="#zakres" class="mobile-link text-3xl font-serif tracking-widest uppercase">Zakres</a>
+    <a href="#cennik" class="mobile-link text-3xl font-serif tracking-widest uppercase">Pakiety</a>
     <a href="#kontakt" class="mobile-link text-3xl font-serif tracking-widest uppercase">Kontakt</a>
     <a href="tel:+48516039359" class="mobile-link mt-8 text-xl text-smoke">+48 516 039 359</a>
   </div>
 
 
   <!-- HERO Z WIDEO W TLE -->
-<section id="hero" class="relative flex flex-col justify-start md:justify-end pt-36 md:pt-0 min-h-[650px] md:min-h-screen px-10 md:px-16 pb-20 md:pb-28 overflow-hidden">
-    <!-- Wideo Background -->
+  <section id="hero" class="relative flex flex-col justify-start md:justify-end pt-36 md:pt-0 min-h-[650px] md:min-h-screen px-10 md:px-16 pb-20 md:pb-28 overflow-hidden">
     <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
       <source src="front.mp4" type="video/mp4" />
     </video>
-    <!-- Overlay przyciemniający dla czytelności tekstu -->
-    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute inset-0 bg-black/45"></div>
 
     <div class="relative z-10 w-full">
-     <div class="mb-20 md:mb-48" style="opacity:0;animation:fadeUp .9s .3s forwards;">
-        <p class="section-label" style="color:#e8e7e2;">
-          <span style="display:block;width:28px;height:1px;background:#e8e7e2;flex-shrink:0;margin-right:14px;"></span>
-          Studio Wizualizacji Architektonicznych
+      <div class="mb-16 md:mb-40" style="opacity:0;animation:fadeUp .9s .3s forwards;">
+        <p class="section-label section-label-light">
+          Wizualizacje 3D &amp; Strony Inwestycji
         </p>
       </div>
 
-      <div style="opacity:0;animation:fadeUp 1.1s .5s forwards;max-width:900px;">
-        <h1 style="color:#fafaf8; font-family:'Cormorant',serif;font-weight:300;font-size:clamp(56px,9vw,136px);line-height:.92;letter-spacing:-.02em;">
-          Architektura<br/>
-          <em style="font-style:italic;font-weight:300;">w każdym</em><br/>
-          detalu
+      <div style="opacity:0;animation:fadeUp 1.1s .5s forwards;max-width:960px;">
+        <h1 style="color:#fafaf8; font-family:'Cormorant',serif;font-weight:300;font-size:clamp(52px,8.5vw,128px);line-height:.92;letter-spacing:-.02em;">
+          Start sprzedaży<br/>
+          <em style="font-style:italic;font-weight:300;">w jednym</em><br/>
+          miejscu
         </h1>
       </div>
 
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-10 mt-10"
            style="opacity:0;animation:fadeUp 1s .85s forwards;">
-        <p style="font-family:'Jost',sans-serif;font-weight:200;font-size:12px;letter-spacing:.1em;line-height:2.1;color:#e8e7e2;max-width:320px;text-transform:uppercase;">
-          Wizualizacje wnętrz &amp; elewacji<br/>
-          Rzuty 3D · Animacje<br/>
-          Koncepcyjne projekty 3D
+        <p style="font-family:'Jost',sans-serif;font-weight:200;font-size:12px;letter-spacing:.1em;line-height:2.1;color:#e8e7e2;max-width:380px;text-transform:uppercase;">
+          Fotorealistyczne wizualizacje 3D<br/>
+          Interaktywna strona inwestycji &amp; karty PDF<br/>
+          Elementy wymagane ustawą o jawności cen
         </p>
-       <a href="#cennik" class="btn-cta" style="background:#fafaf8; color:#0a0a09; border-color:#fafaf8;">
-          Zapytaj o wycenę <span>→</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#case-study" class="btn-cta" style="background:#fafaf8; color:#0a0a09; border-color:#fafaf8;">
+            Zobacz Case Study Demo <span>→</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
 
-  <!-- PORTFOLIO -->
-  <section id="portfolio" class="pt-20 pb-4 md:pt-32 md:pb-8 relative">
-  
-  <div class="px-10 md:px-16 flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-6">
-    <div>
-      <p class="section-label reveal mb-6">Portfolio</p>
-      <h2 class="reveal" style="font-family:'Cormorant',serif;font-weight:300;font-size:clamp(28px,3.5vw,48px);letter-spacing:-.01em;">Realizacje</h2>
-    </div>
-    
-    <div class="reveal flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10" style="transition-delay:.1s;">
-      <p style="font-size:11px;letter-spacing:.1em;color:#9a9990;max-width:240px;line-height:1.8;">
-        Przesuń, aby zobaczyć nasze najnowsze projekty inwestycyjne i wnętrza prywatne.
-      </p>
-      <div class="flex gap-3 hidden md:flex">
-        <button id="btnPrev" class="w-12 h-12 border border-[rgba(10,10,9,.15)] rounded-full flex items-center justify-center transition-all hover:bg-[#0a0a09] hover:text-[#fafaf8]">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        </button>
-        <button id="btnNext" class="w-12 h-12 border border-[rgba(10,10,9,.15)] rounded-full flex items-center justify-center transition-all hover:bg-[#0a0a09] hover:text-[#fafaf8]">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- CASE STUDY: OSIEDLE JARZĘBINOWE -->
+  <section id="case-study" class="px-10 md:px-16 pt-24 pb-24 md:pt-32 md:pb-32">
 
-  <div class="relative w-full reveal pl-10 md:pl-16" style="transition-delay: .2s;">
-    <div id="sliderTrack" class="flex gap-6 md:gap-10 overflow-x-auto no-scrollbar snap-x snap-mandatory pr-10 md:pr-16 pb-12 cursor-grab" style="scroll-behavior: smooth;">
-      
-      <!-- Poprzedni blok (Willa w Lesie) -->
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="w 6 p(1).jpg" alt="Nowoczesna willa" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Willa w Lesie</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Elewacje</p>
-        </div>
-      </div>
-      <!-- Blok (Drewniany Biurowiec) -->
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="wizkatiny.jpg" alt="Drewniany biurowiec Flow" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Drewniany Biurowiec</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Architektura Komercyjna</p>
-        </div>
-      </div>
-      
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="ps1.jpg" alt="Elegancki salon ze sztukaterią" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Elegancki Salon</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Strefa Dzienna</p>
-        </div>
-      </div>
-
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="wŁ4_1p.jpg" alt="Ciemna łazienka premium" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Łazienka Premium</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Projekt Wnętrza</p>
-        </div>
-      </div>
-       <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="wŁ3_1p.jpg" alt="Niebieska łazienka" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Pastelowa Łazienka</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Projekt Wnętrza</p>
-        </div>
-      </div>
-      
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="childroom 1f.jpg" alt="Jasny pokój dziecięcy" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Pokój Dziecięcy</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Wnętrza Prywatne</p>
-        </div>
-      </div>
-      
-     <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="ps vitalnia.jpg" alt="Kącik Wypoczynkowy" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Kącik Wypoczynkowy</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Detal Wnętrza</p>
-        </div>
-      </div>
-      
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] aspect-square bg-[#f0f0f0]">
-          <img src="FINALNA WIZKA (1).jpg" alt="Ciemny salon loft" draggable="false" class="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Przestronny Loft</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Strefa Dzienna</p>
-        </div>
-      </div>
-
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="kuchnia 1ps(1).jpg" alt="Nowoczesna czarna kuchnia" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Czarna Kuchnia z Wyspą</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Projekt Wnętrza</p>
-        </div>
-      </div>
-
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="spalnia(1).jpg" alt="Bordowa sypialnia z garderobą" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Sypialnia Premium</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Wnętrza Prywatne</p>
-        </div>
-      </div>
-
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="bedroom1(1).jpg" alt="Jasna sypialnia boho japandi" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Jasna Sypialnia</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Strefa Nocna</p>
-        </div>
-      </div>
-
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="lazienka.jpg" alt="Zielona łazienka z ryflowanymi płytkami" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Szałwiowa Łazienka</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Projekt Wnętrza</p>
-        </div>
-      </div>
-
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="detal-onyks.jpg" alt="Onyks" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Detal Wnętrza</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Materiały Premium</p>
-        </div>
-      </div>
-
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <img src="jadalnia.jpg" alt="Jadalnia" draggable="false" class="w-auto h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 pointer-events-none" />
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Apartament Inwestycyjny</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Strefa Dzienna</p>
-        </div>
-      </div>
-
-      <div class="flex-none snap-start group select-none">
-        <div class="overflow-hidden h-[50vh] md:h-[65vh] bg-[#f0f0f0]">
-          <video autoplay loop muted playsinline class="w-auto h-full object-cover pointer-events-none">
-            <source src="animacja-salon.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="mt-5 flex justify-between items-start gap-6">
-          <p style="font-size:15px; font-family:'Cormorant Garamond',serif; line-height:1.3;">Wnętrze Wabi-Sabi</p>
-          <p style="font-size:10px; letter-spacing:0.1em; color:#9a9990; text-transform:uppercase; text-align:right;">Animacja 3D</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-    <!-- PAKIETY / INWESTYCJA -->
-  <section id="cennik" class="px-10 md:px-16 pt-12 pb-20 md:pt-16 md:pb-32" style="background-color: #fafaf8;">
-    
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+    <!-- Nagłówek Case Study -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10 mb-16">
       <div>
-        <p class="section-label reveal mb-6">Współpraca</p>
-        <h2 class="reveal" style="font-family:'Cormorant',serif;font-weight:300;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em;">
-          Wybierz format<br/>
-          <em style="font-style:italic;">dla siebie</em>
+        <p class="section-label reveal mb-6">Case Study · Projekt pokazowy</p>
+        <h2 class="reveal" style="font-family:'Cormorant',serif;font-weight:300;font-size:clamp(38px,5vw,72px);line-height:.98;letter-spacing:-.02em;">
+          Osiedle<br/>
+          <em style="font-style:italic;">Jarzębinowe</em>
         </h2>
       </div>
-      <p class="reveal" style="font-size:12px;letter-spacing:.1em;color:#9a9990;max-width:320px;line-height:1.8;transition-delay:.1s;">
-        Każdy projekt wyceniamy indywidualnie na podstawie jego skomplikowania. Poniżej przedstawiamy nasze najczęściej wybierane modele współpracy.
+      <div class="reveal flex flex-col items-start lg:items-end gap-6" style="transition-delay:.1s;">
+        <p style="font-size:14px;line-height:1.85;color:#6b6b65;max-width:440px;" class="lg:text-right">
+          Kompletny pakiet na start sprzedaży dla kameralnej inwestycji domów jednorodzinnych. Poniżej rozkładamy wdrożenie na konkretne elementy, które pracują na zapytania od kupujących.
+        </p>
+        <a href="https://www.veroviz.studio/jarzebinowe/" target="_blank" rel="noopener" class="btn-cta">
+          Przetestuj stronę na żywo <span>↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. ZAKRES PRAC (Rendery, Strona, 6 kart PDF) -->
+    <div class="reveal grid grid-cols-1 md:grid-cols-3 border-t border-b border-[rgba(10,10,9,.12)] mb-20">
+      <div class="py-8 md:pr-8 md:border-r border-b md:border-b-0 border-[rgba(10,10,9,.1)]">
+        <p style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#9a9990;margin-bottom:10px;">01 / Zakres prac</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;margin-bottom:8px;">Wizualizacje 3D (Rendery)</h3>
+        <p style="font-size:14px;line-height:1.8;color:#6b6b65;">
+          Fotorealistyczne ujęcia elewacji, ogrodów i widok z lotu ptaka przygotowane od razu pod interaktywny plan osiedla oraz materiały reklamowe.
+        </p>
+      </div>
+      <div class="py-8 md:px-8 md:border-r border-b md:border-b-0 border-[rgba(10,10,9,.1)]">
+        <p style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#9a9990;margin-bottom:10px;">02 / Zakres prac</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;margin-bottom:8px;">Dedykowana Strona WWW</h3>
+        <p style="font-size:14px;line-height:1.8;color:#6b6b65;">
+          Szybka strona sprzedażowa z klikalnym planem inwestycji, tabelą dostępności, historią zmian cen oraz formularzem zapytań podłączonym do skrzynki dewelopera.
+        </p>
+      </div>
+      <div class="py-8 md:pl-8">
+        <p style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#9a9990;margin-bottom:10px;">03 / Zakres prac</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;margin-bottom:8px;">6 Kart Lokali PDF</h3>
+        <p style="font-size:14px;line-height:1.8;color:#6b6b65;">
+          Indywidualne, gotowe do pobrania i druku karty dla każdego z 6 domów — z czytelnymi rzutami kondygnacji, zestawieniem powierzchni i oznaczeniem stron świata.
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. GIF: KLIKNIĘCIE W PLAN I PRZEJŚCIE DO TABELI -->
+    <div class="reveal mb-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#9a9990;margin-bottom:8px;">Interakcja w praktyce</p>
+          <h3 style="font-family:'Cormorant',serif;font-weight:300;font-size:clamp(26px,3vw,38px);line-height:1.1;">
+            Kliknięcie w plan 3D i płynne przejście do tabeli
+          </h3>
+        </div>
+        <p style="font-size:13px;color:#6b6b65;max-width:380px;line-height:1.7;">
+          Klient wskazuje budynek na wizualizacji osiedla, a strona natychmiast przenosi go do właściwego wiersza w tabeli cen i karty PDF.
+        </p>
+      </div>
+
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <div class="flex items-center gap-2">
+            <span style="width:9px;height:9px;border-radius:50%;background:rgba(10,10,9,.2);display:inline-block;"></span>
+            <span style="width:9px;height:9px;border-radius:50%;background:rgba(10,10,9,.2);display:inline-block;"></span>
+            <span style="width:9px;height:9px;border-radius:50%;background:rgba(10,10,9,.2);display:inline-block;"></span>
+          </div>
+          <a href="https://www.veroviz.studio/jarzebinowe/" target="_blank" rel="noopener" style="font-size:11px;letter-spacing:.14em;color:#6b6b65;text-decoration:none;">
+            veroviz.studio/jarzebinowe/
+          </a>
+          <span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;">GIF · Podgląd</span>
+        </div>
+
+        <!-- WRZUĆ SWÓJ PLIK GIF POD NAZWĄ jarzebinowe-interakcja.gif (lub podmień na <video autoplay loop muted playsinline> z MP4) -->
+        <div class="bg-[#f2f2ef] w-full overflow-hidden">
+          <img src="jarzebinowe-interakcja.gif"
+               alt="GIF prezentujący kliknięcie budynku na planie 3D Osiedla Jarzębinowego i przejście do tabeli lokali"
+               class="w-full h-auto block" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. ZRZUTY WERSJI MOBILNEJ -->
+    <div class="reveal mb-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#9a9990;margin-bottom:8px;">Wersja mobilna</p>
+          <h3 style="font-family:'Cormorant',serif;font-weight:300;font-size:clamp(26px,3vw,38px);line-height:1.1;">
+            Zaprojektowana pod ruch z telefonu
+          </h3>
+        </div>
+        <p style="font-size:13px;color:#6b6b65;max-width:400px;line-height:1.7;">
+          Większość zapytań z reklam na Facebooku i w Google pochodzi ze smartfonów. Układ, przyciski i tabela lokali są w pełni czytelne bez przybliżania ekranu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 max-w-5xl mx-auto">
+        <!-- Zrzut Mobile 1 -->
+        <div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="jarzebinowe-mobile-1.jpg" alt="Osiedle Jarzębinowe — widok główny na telefonie" class="w-full h-full object-cover object-top" />
+            </div>
+          </div>
+          <p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a9990;text-align:center;margin-top:16px;">
+            01 · Ekran startowy &amp; CTA
+          </p>
+        </div>
+
+        <!-- Zrzut Mobile 2 -->
+        <div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="jarzebinowe-mobile-2.jpg" alt="Osiedle Jarzębinowe — interaktywny plan na telefonie" class="w-full h-full object-cover object-top" />
+            </div>
+          </div>
+          <p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a9990;text-align:center;margin-top:16px;">
+            02 · Plan inwestycji &amp; wybór domu
+          </p>
+        </div>
+
+        <!-- Zrzut Mobile 3 -->
+        <div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="jarzebinowe-mobile-3.jpg" alt="Osiedle Jarzębinowe — tabela cen i karty PDF na telefonie" class="w-full h-full object-cover object-top" />
+            </div>
+          </div>
+          <p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a9990;text-align:center;margin-top:16px;">
+            03 · Tabela cen &amp; pobieranie PDF
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. PAGESPEED + 5. USTAWA O JAWNOŚCI CEN -->
+    <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- Wynik PageSpeed po optymalizacji -->
+      <div class="lg:col-span-7 border border-[rgba(10,10,9,.12)] bg-white p-8 md:p-12 flex flex-col justify-between">
+        <div>
+          <p style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#9a9990;margin-bottom:10px;">
+            Wydajność techniczna · Google PageSpeed Insights
+          </p>
+          <h3 style="font-family:'Cormorant',serif;font-weight:300;font-size:32px;line-height:1.1;margin-bottom:14px;">
+            Wynik PageSpeed po optymalizacji
+          </h3>
+          <p style="font-size:14px;line-height:1.8;color:#6b6b65;margin-bottom:32px;">
+            Skompresowane obrazy (WebP), lekki kod i brak ciężkich wtyczek sprawiają, że strona otwiera się błyskawicznie — nie tracisz klientów klikających w płatne reklamy.
+          </p>
+
+          <!-- PODMIEŃ LICZBY NA SWOJE DOKŁADNE WYNIKI Z PAGESPEED INSIGHTS -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+            <div>
+              <div class="ps-ring">98</div>
+              <p style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b6b65;">Wydajność</p>
+            </div>
+            <div>
+              <div class="ps-ring">100</div>
+              <p style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b6b65;">Dostępność</p>
+            </div>
+            <div>
+              <div class="ps-ring">100</div>
+              <p style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b6b65;">Praktyki</p>
+            </div>
+            <div>
+              <div class="ps-ring">100</div>
+              <p style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b6b65;">SEO</p>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:11px;letter-spacing:.1em;color:#9a9990;margin-top:28px;border-top:1px solid rgba(10,10,9,.08);padding-top:16px;">
+          Pomiar dla wersji produkcyjnej demo: veroviz.studio/jarzebinowe/
+        </p>
+      </div>
+
+      <!-- Ustawa o jawności cen (precyzyjny, uczciwy komunikat) -->
+      <div class="lg:col-span-5 border border-[#0a0a09] bg-[#0a0a09] text-[#fafaf8] p-8 md:p-12 flex flex-col justify-between">
+        <div>
+          <p style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(250,250,248,.5);margin-bottom:10px;">
+            Przejrzystość oferty
+          </p>
+          <h3 style="font-family:'Cormorant',serif;font-weight:300;font-size:32px;line-height:1.12;margin-bottom:20px;">
+            Strona zawiera elementy wymagane ustawą o jawności cen
+          </h3>
+          <ul style="list-style:none;padding:0;margin:0 0 28px 0;font-size:14px;line-height:2;color:rgba(250,250,248,.82);">
+            <li class="flex items-start gap-3">
+              <span style="width:4px;height:4px;background:#fafaf8;border-radius:50%;display:inline-block;margin-top:12px;flex-shrink:0;"></span>
+              <span>Jawna cena ofertowa brutto każdego lokalu oraz cena za m²</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span style="width:4px;height:4px;background:#fafaf8;border-radius:50%;display:inline-block;margin-top:12px;flex-shrink:0;"></span>
+              <span>Historia zmian cen widoczna bezpośrednio w tabeli</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span style="width:4px;height:4px;background:#fafaf8;border-radius:50%;display:inline-block;margin-top:12px;flex-shrink:0;"></span>
+              <span>Przejrzyste statusy dostępności oraz karty PDF z metrażami</span>
+            </li>
+          </ul>
+        </div>
+
+        <p style="font-size:12px;line-height:1.75;color:rgba(250,250,248,.58);border-top:1px solid rgba(250,250,248,.14);padding-top:18px;">
+          <strong style="color:#fafaf8;font-weight:400;">Ważna uwaga:</strong> sama strona WWW odpowiada za właściwą prezentację danych na witrynie. Pozostałe obowiązki ustawowe — w tym codzienne raportowanie aktualnych cen za pośrednictwem serwisu <span style="color:#fafaf8;">dane.gov.pl</span> — realizuje deweloper.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Dolny pasek CTA pod Case Study -->
+    <div class="reveal mt-12 pt-10 border-t border-[rgba(10,10,9,.1)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:22px;color:#0a0a09;">
+        Chcesz zobaczyć, jak dokładnie działa interaktywny plan i tabela w tym wdrożeniu?
+      </p>
+      <a href="https://www.veroviz.studio/jarzebinowe/" target="_blank" rel="noopener" class="btn-cta">
+        Otwórz demo Jarzębinowe <span>↗</span>
+      </a>
+    </div>
+  </section>
+
+
+  <div class="px-10 md:px-16"><div class="rule"></div></div>
+
+
+  <!-- ZAKRES / DLACZEGO JEDEN ZESPÓŁ -->
+  <section id="zakres" class="px-10 md:px-16 py-20 md:py-28">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+      <div>
+        <p class="section-label reveal mb-6">Model współpracy</p>
+        <h2 class="reveal" style="font-family:'Cormorant',serif;font-weight:300;font-size:clamp(34px,4.5vw,60px);line-height:1.02;letter-spacing:-.02em;max-width:680px;">
+          Jeden wykonawca zamiast<br/>
+          <em style="font-style:italic;">osobnych agencji</em>
+        </h2>
+      </div>
+      <p class="reveal" style="font-size:13px;letter-spacing:.04em;color:#6b6b65;max-width:380px;line-height:1.9;transition-delay:.1s;">
+        Nie musisz osobno koordynować grafika 3D, programisty i osoby od kart PDF. Tworzymy wizualizacje od razu pod układ strony, dzięki czemu całość powstaje szybciej i jest spójna wizualnie.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="service-card reveal">
+        <p style="font-family:'Cormorant',serif;font-size:32px;font-weight:300;color:#9a9990;margin-bottom:18px;">01</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:12px;">Wizualizacje 3D</h3>
+        <p style="font-size:14px;line-height:1.85;color:#6b6b65;">
+          Ujęcia elewacji, ogrodów i widoki z lotu ptaka na podstawie dokumentacji PDF / DWG. Gotowe na stronę, portale ogłoszeniowe i banery.
+        </p>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.1s;">
+        <p style="font-family:'Cormorant',serif;font-size:32px;font-weight:300;color:#9a9990;margin-bottom:18px;">02</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:12px;">Interaktywny Plan</h3>
+        <p style="font-size:14px;line-height:1.85;color:#6b6b65;">
+          Klikalna makieta inwestycji połączona z tabelą lokali. Kupujący w kilka sekund sprawdza dostępność, metraż oraz cenę konkretnego domu.
+        </p>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.2s;">
+        <p style="font-family:'Cormorant',serif;font-size:32px;font-weight:300;color:#9a9990;margin-bottom:18px;">03</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:12px;">Karty Lokali PDF</h3>
+        <p style="font-size:14px;line-height:1.85;color:#6b6b65;">
+          Estetyczne karty dla każdego lokalu do pobrania ze strony i wysłania klientowi po rozmowie telefonicznej.
+        </p>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.3s;">
+        <p style="font-family:'Cormorant',serif;font-size:32px;font-weight:300;color:#9a9990;margin-bottom:18px;">04</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:12px;">Szybkość &amp; Mobile</h3>
+        <p style="font-size:14px;line-height:1.85;color:#6b6b65;">
+          Zoptymalizowany kod, wysoki wynik PageSpeed, formularze zapytań i analityka gotowa pod uruchomienie kampanii reklamowych.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PAKIETY DLA DEWELOPERÓW -->
+  <section id="cennik" class="px-10 md:px-16 pt-12 pb-20 md:pt-16 md:pb-32" style="background-color: #fafaf8;">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+      <div>
+        <p class="section-label reveal mb-6">Pakiety współpracy</p>
+        <h2 class="reveal" style="font-family:'Cormorant',serif;font-weight:300;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em;">
+          Przejrzyste pakiety<br/>
+          <em style="font-style:italic;">dla inwestycji</em>
+        </h2>
+      </div>
+      <p class="reveal" style="font-size:12px;letter-spacing:.08em;color:#9a9990;max-width:360px;line-height:1.85;transition-delay:.1s;">
+        Poniżej standardowe pakiety dla kameralnych inwestycji. Jeśli trafiłeś na tę stronę z naszej wiadomości z propozycją współpracy pilotażowej — obowiązuje indywidualna wycena z maila.
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-    
-      <!-- Pakiet 1: Pojedyncze -->
+
+      <!-- Pakiet 1 -->
       <div class="reveal flex flex-col justify-between h-full border border-[#0a0a09] p-8 md:p-10 bg-white relative transition-all duration-500 ease-out shadow-[0_10px_40px_rgba(10,10,9,0.04)] hover:-translate-y-3 hover:shadow-[0_20px_60px_rgba(10,10,9,0.12)]" style="transition-delay:.1s;">
         <div>
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;margin-bottom:8px;letter-spacing:.02em;">Pojedyncze Ujęcia</h3>
-          <p style="font-size:24px;font-weight:300;margin-bottom:24px;font-family:'Jost',sans-serif;">od 500 PLN <span style="font-size:12px;color:#9a9990;letter-spacing:normal;">/ ujęcie</span></p>
-          <ul style="list-style:none;padding:0;margin:0 0 32px 0;font-size:16px;line-height:2.2;color:#6b6b65;">
-            <li class="flex items-center gap-3"><span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;"></span> Modelowanie podstawowe</li>
-            <li class="flex items-center gap-3"><span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;"></span> Fotorealistyczny render 4K</li>
-            <li class="flex items-center gap-3"><span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;"></span> Dwie tury poprawek</li>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;margin-bottom:8px;letter-spacing:.02em;">Pakiet Wizualizacji 3D</h3>
+          <p style="font-size:24px;font-weight:300;margin-bottom:24px;font-family:'Jost',sans-serif;">od 4 500 PLN <span style="font-size:12px;color:#9a9990;letter-spacing:normal;">netto</span></p>
+          <ul style="list-style:none;padding:0;margin:0 0 32px 0;font-size:15px;line-height:2.1;color:#6b6b65;">
+            <li class="flex items-start gap-3 mb-2">
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>4–5 fotorealistycznych ujęć inwestycji (elewacje + lot ptaka)</span>
+            </li>
+            <li class="flex items-start gap-3 mb-2">
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>Modelowanie 3D na podstawie projektu PDF / DWG</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>Pliki w 4K gotowe na portale i banery + 2 tury poprawek</span>
+            </li>
           </ul>
         </div>
-        <!-- PRZYCISK WYWOŁUJĄCY MODAL 1 -->
         <button type="button" onclick="openModal('modal-pakiet-1')" class="btn-cta mt-8" style="justify-content:center; width:100%;">
-          Wybieram pakiet →
+          Zapytaj o pakiet →
         </button>
       </div>
 
-    <!-- Pakiet 2: Wnętrza (Dla projektantów) -->
+      <!-- Pakiet 2 -->
       <div class="reveal flex flex-col justify-between h-full border border-[#0a0a09] p-8 md:p-10 bg-white relative transition-all duration-500 ease-out shadow-[0_10px_40px_rgba(10,10,9,0.04)] hover:-translate-y-3 hover:shadow-[0_20px_60px_rgba(10,10,9,0.12)]" style="transition-delay:.2s;">
-        <span style="position:absolute; top:-12px; right:24px; background:#0a0a09; color:#fafaf8; padding:4px 12px; font-size:10px; letter-spacing:0.2em; text-transform:uppercase;">Dla projektantów wnętrz</span>
+        <span style="position:absolute; top:-12px; right:24px; background:#0a0a09; color:#fafaf8; padding:4px 12px; font-size:10px; letter-spacing:0.2em; text-transform:uppercase;">Zakres jak w demo</span>
         <div>
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;margin-bottom:8px;letter-spacing:.02em;">Pakiety Wnętrz</h3>
-          <p style="font-size:24px;font-weight:300;margin-bottom:24px;font-family:'Jost',sans-serif;">od 1300 PLN <span style="font-size:12px;color:#9a9990;letter-spacing:normal;">/ pomieszczenie</span></p>
-          <ul style="list-style:none;padding:0;margin:0 0 32px 0;font-size:16px;line-height:2.2;color:#6b6b65;">
-            
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;margin-bottom:8px;letter-spacing:.02em;">Pakiet Start Sprzedaży</h3>
+          <p style="font-size:24px;font-weight:300;margin-bottom:24px;font-family:'Jost',sans-serif;">od 9 500 PLN <span style="font-size:12px;color:#9a9990;letter-spacing:normal;">netto</span></p>
+          <ul style="list-style:none;padding:0;margin:0 0 32px 0;font-size:15px;line-height:2.1;color:#6b6b65;">
             <li class="flex items-start gap-3 mb-2">
-              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:15px;flex-shrink:0;"></span> 
-              <span>Pracujemy na Twoim modelu (SketchUp) lub rzutach 2D i moodboardach</span>
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>Komplet wizualizacji 3D (poziom oka + lot ptaka)</span>
             </li>
-            
             <li class="flex items-start gap-3 mb-2">
-              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:15px;flex-shrink:0;"></span> 
-              <span>Rozbudowane zestawy 3-4 ujęć pod prezentację dla klienta i na Social Media</span>
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>Strona WWW z interaktywnym planem i tabelą lokali (elementy wymagane ustawą o jawności cen)</span>
             </li>
-            
-           <li class="flex items-start gap-3">
-              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:15px;flex-shrink:0;"></span> 
-              <span>Bonus: E-book "Briefing Masterclass" (przesyłany automatycznie po wypełnieniu briefu)</span>
+            <li class="flex items-start gap-3 mb-2">
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>Karty lokali PDF do pobrania dla kupujących</span>
             </li>
-
+            <li class="flex items-start gap-3">
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>Optymalizacja PageSpeed, wersja mobile i wdrożenie na domenie</span>
+            </li>
           </ul>
         </div>
-        <!-- PRZYCISK WYWOŁUJĄCY MODAL 2 -->
         <button type="button" onclick="openModal('modal-pakiet-2')" class="btn-cta mt-8" style="justify-content:center; width:100%;">
-          Wybieram pakiet →
+          Zapytaj o pakiet →
         </button>
       </div>
 
-      <!-- Pakiet 3: Inwestycje Deweloperskie -->
+      <!-- Pakiet 3 -->
       <div class="reveal flex flex-col justify-between h-full border border-[#0a0a09] p-8 md:p-10 bg-white relative transition-all duration-500 ease-out shadow-[0_10px_40px_rgba(10,10,9,0.04)] hover:-translate-y-3 hover:shadow-[0_20px_60px_rgba(10,10,9,0.12)]" style="transition-delay:.3s;">
-        <span style="position:absolute; top:-12px; right:24px; background:#0a0a09; color:#fafaf8; padding:4px 12px; font-size:10px; letter-spacing:0.2em; text-transform:uppercase;">Wybór deweloperów</span>
         <div>
-          <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;margin-bottom:8px;letter-spacing:.02em;">Inwestycje Deweloperskie</h3>
-          <p style="font-size:24px;font-weight:300;margin-bottom:24px;font-family:'Jost',sans-serif;">Projekty od 5000 PLN</p>
-          <ul style="list-style:none;padding:0;margin:0 0 32px 0;font-size:16px;line-height:2.2;color:#6b6b65;">
-            <li class="flex items-center gap-3"><span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;"></span> Wizualizacje i animacje inwestycji</li>
-            <li class="flex items-center gap-3"><span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;"></span> Dedykowana strona WWW</li>
-            <li class="flex items-center gap-3"><span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;"></span> Copywriting sprzedażowy</li>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;margin-bottom:8px;letter-spacing:.02em;">Pełny Launch Premium</h3>
+          <p style="font-size:24px;font-weight:300;margin-bottom:24px;font-family:'Jost',sans-serif;">od 14 500 PLN <span style="font-size:12px;color:#9a9990;letter-spacing:normal;">netto</span></p>
+          <ul style="list-style:none;padding:0;margin:0 0 32px 0;font-size:15px;line-height:2.1;color:#6b6b65;">
+            <li class="flex items-start gap-3 mb-2">
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>Wszystko z pakietu Start Sprzedaży</span>
+            </li>
+            <li class="flex items-start gap-3 mb-2">
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>Wizualizacje przykładowego wnętrza (strefa dzienna)</span>
+            </li>
+            <li class="flex items-start gap-3 mb-2">
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>Copywriting sprzedażowy pod stronę i ogłoszenia</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span style="width:4px;height:4px;background:#0a0a09;border-radius:50%;display:inline-block;margin-top:13px;flex-shrink:0;"></span>
+              <span>Krótka animacja 3D inwestycji pod reklamy w Social Media</span>
+            </li>
           </ul>
         </div>
-        <!-- PRZYCISK WYWOŁUJĄCY MODAL 3 -->
         <button type="button" onclick="openModal('modal-pakiet-3')" class="btn-cta mt-8" style="justify-content:center; width:100%;">
-          Wybieram pakiet →
+          Zapytaj o pakiet →
         </button>
       </div>
 
@@ -524,6 +666,7 @@
   </section>
 
 
+  <!-- PROCES WSPÓŁPRACY -->
   <section style="background:#0a0a09;color:#fafaf8;" class="px-10 md:px-16 py-20 md:py-32">
 
     <p class="section-label reveal mb-16" style="color:rgba(250,250,248,.4);">
@@ -534,222 +677,44 @@
 
       <div class="reveal" style="padding-right:40px;border-right:1px solid rgba(250,250,248,.08);padding-bottom:48px;">
         <p style="font-family:'Cormorant',serif;font-weight:300;font-size:72px;line-height:1;opacity:.12;letter-spacing:-.03em;margin-bottom:28px;">01</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:12px;letter-spacing:.02em;">Brief &amp; Materiały</h3>
-        <p style="font-size:14px;line-height:1.9;color:rgba(250,250,248,.5);letter-spacing:.03em;">Otrzymujemy plany, zdjęcia referencyjne i opis projektu. Im więcej detali na starcie, tym precyzyjniejszy efekt końcowy.</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:12px;letter-spacing:.02em;">Dokumentacja &amp; Zakres</h3>
+        <p style="font-size:14px;line-height:1.9;color:rgba(250,250,248,.5);letter-spacing:.03em;">Przesyłasz projekt zagospodarowania terenu (PZT), rzuty w PDF lub DWG oraz listę lokali. Ustalamy kadry, układ kart PDF i harmonogram.</p>
       </div>
 
       <div class="reveal md:pl-10 md:pr-10" style="transition-delay:.15s;border-right:1px solid rgba(250,250,248,.08);padding-bottom:48px;">
         <p style="font-family:'Cormorant',serif;font-weight:300;font-size:72px;line-height:1;opacity:.12;letter-spacing:-.03em;margin-bottom:28px;">02</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:12px;letter-spacing:.02em;">Modelowanie &amp; Staging</h3>
-        <p style="font-size:14px;line-height:1.9;color:rgba(250,250,248,.5);letter-spacing:.03em;">Budujemy scenę 3D, dobieramy materiały i oświetlenie, ustawiamy kamery. Wersja robocza do akceptacji przed finalnym renderem.</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:12px;letter-spacing:.02em;">Wizualizacje &amp; Karty PDF</h3>
+        <p style="font-size:14px;line-height:1.9;color:rgba(250,250,248,.5);letter-spacing:.03em;">Modelujemy budynki i otoczenie, wysyłamy podglądy robocze do uwag, a po akceptacji przygotowujemy finalne rendery oraz komplet kart lokali.</p>
       </div>
 
       <div class="reveal md:pl-10" style="transition-delay:.3s;padding-bottom:48px;">
         <p style="font-family:'Cormorant',serif;font-weight:300;font-size:72px;line-height:1;opacity:.12;letter-spacing:-.03em;margin-bottom:28px;">03</p>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:12px;letter-spacing:.02em;">Render &amp; Postprodukcja</h3>
-        <p style="font-size:14px;line-height:1.9;color:rgba(250,250,248,.5);letter-spacing:.03em;">Finalny render wysokiej rozdzielczości, obróbka kolorystyczna i retusz. Gotowe pliki w uzgodnionym formacie i terminie.</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:12px;letter-spacing:.02em;">Strona WWW &amp; Optymalizacja</h3>
+        <p style="font-size:14px;line-height:1.9;color:rgba(250,250,248,.5);letter-spacing:.03em;">Wdrażamy interaktywny plan osiedla, tabelę cen, optymalizujemy stronę pod PageSpeed oraz telefony i publikujemy na Twojej domenie.</p>
       </div>
 
     </div>
 
   </section>
-<!-- MODAL - PAKIET 1 -->
+
+
+  <!-- MODAL - PAKIET 1 -->
   <div id="modal-pakiet-1" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 invisible transition-all duration-500" style="cursor: auto;">
-    <!-- Ciemne tło w tle -->
     <div class="absolute inset-0 bg-[#0a0a09]/70 backdrop-blur-sm" onclick="closeModal('modal-pakiet-1')"></div>
-    
-    <!-- Główne okno -->
+
     <div class="bg-[#fafaf8] w-full max-w-2xl max-h-[90vh] overflow-y-auto relative z-10 p-10 md:p-14 border border-[rgba(10,10,9,.1)] scale-95 transition-transform duration-500 modal-content" style="scrollbar-width: none; cursor: auto;">
-      
-      <!-- Przycisk zamykania -->
       <button onclick="closeModal('modal-pakiet-1')" class="absolute top-6 right-8 text-4xl font-light text-[#9a9990] hover:text-[#0a0a09] transition-colors" style="cursor: pointer;">&times;</button>
-      
-      <p class="section-label mb-6">Brief Projektowy</p>
-      <h2 style="font-family:'Cormorant',serif;font-weight:300;font-size:36px;line-height:1.1;letter-spacing:-.01em;margin-bottom:12px;">Pojedyncze Ujęcia</h2>
-      <p style="font-size:12px;letter-spacing:.1em;color:#9a9990;line-height:1.8;margin-bottom:40px;">Wypełnij poniższe informacje, abyśmy mogli przygotować precyzyjną wycenę i harmonogram.</p>
 
-      <!-- Formularz podpięty pod to samo Formspree co kontakt -->
+      <p class="section-label mb-6">Brief Inwestycji</p>
+      <h2 style="font-family:'Cormorant',serif;font-weight:300;font-size:36px;line-height:1.1;letter-spacing:-.01em;margin-bottom:12px;">Pakiet Wizualizacji 3D</h2>
+      <p style="font-size:12px;letter-spacing:.1em;color:#9a9990;line-height:1.8;margin-bottom:40px;">Podaj podstawowe dane o inwestycji — wrócimy z konkretną wyceną i terminem w ciągu 24 godzin.</p>
+
       <form onsubmit="submitModalForm(event)">
-        <!-- Ukryte pole, żebyś wiedział w mailu, o jaki pakiet chodzi -->
-        <input type="hidden" name="Wybrany_Pakiet" value="Pojedyncze Ujęcia">
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Imię / Nazwa firmy *</label>
-            <input type="text" name="Imie_lub_Firma" class="form-field" style="font-size: 16px; cursor: text;" required>
-          </div>
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">E-mail *</label>
-            <input type="email" name="Email" class="form-field" style="font-size: 16px; cursor: text;" required>
-          </div>
-        </div>
-
-        <div class="mb-8">
-          <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Czego dotyczy wizualizacja?</label>
-          <select name="Rodzaj_projektu" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
-            <option value="Wnętrze prywatne">Wnętrze prywatne</option>
-            <option value="Architektura komercyjna">Architektura komercyjna</option>
-            <option value="Elewacja / Bryła budynku">Elewacja / Bryła budynku</option>
-            <option value="Detal / Produkt">Detal / Produkt</option>
-          </select>
-        </div>
-
-        <div class="mb-8">
-          <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Materiały wyjściowe</label>
-          <select name="Materialy" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
-            <option value="Gotowy model 3D">Gotowy model 3D (SketchUp, AutoCAD itp.)</option>
-            <option value="Rzuty i przekroje 2D">Rzuty i przekroje 2D / PDF</option>
-            <option value="Tylko szkice / zdjęcia">Tylko szkice / zdjęcia referencyjne</option>
-          </select>
-        </div>
+        <input type="hidden" name="Wybrany_Pakiet" value="Pakiet Wizualizacji 3D (Deweloper)">
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
           <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Szacowana liczba ujęć *</label>
-            <input type="number" name="Liczba_ujec" class="form-field" min="1" style="font-size: 16px; cursor: text;" required>
-          </div>
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Oczekiwany termin</label>
-            <input type="date" name="Termin" class="form-field" style="font-size: 16px; cursor: pointer;">
-          </div>
-        </div>
-
-        <div class="mb-12">
-          <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Styl / Klimat (Link lub opis)</label>
-          <input type="text" name="Styl" class="form-field" placeholder="np. link do moodboardu Pinterest, loft..." style="font-size: 16px; cursor: text;">
-        </div>
-
-        <button type="submit" class="btn-cta w-full flex justify-center modal-submit-btn" style="cursor: pointer;">
-          Wyślij brief →
-        </button>
-        <p class="modal-form-msg mt-6 text-center text-[10px] tracking-widest uppercase hidden"></p>
-        <!-- DOPISEK O 24 GODZINACH -->
-        <p style="text-align:center; font-size:10px; letter-spacing:.15em; color:#9a9990; text-transform:uppercase; margin-top:16px;">
-          Odpowiemy w ciągu 24 godzin
-        </p>
-
-        <p class="modal-form-msg mt-6 text-center text-[10px] tracking-widest uppercase hidden"></p>
-      </form>
-    </div>
-  </div>
-  <!-- MODAL - PAKIET 2 (Wnętrza) -->
-  <div id="modal-pakiet-2" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 invisible transition-all duration-500" style="cursor: auto;">
-    <!-- Ciemne tło w tle -->
-    <div class="absolute inset-0 bg-[#0a0a09]/70 backdrop-blur-sm" onclick="closeModal('modal-pakiet-2')"></div>
-    
-    <!-- Główne okno -->
-    <div class="bg-[#fafaf8] w-full max-w-2xl max-h-[90vh] overflow-y-auto relative z-10 p-10 md:p-14 border border-[rgba(10,10,9,.1)] scale-95 transition-transform duration-500 modal-content" style="scrollbar-width: none; cursor: auto;">
-      
-      <!-- Przycisk zamykania -->
-      <button onclick="closeModal('modal-pakiet-2')" class="absolute top-6 right-8 text-4xl font-light text-[#9a9990] hover:text-[#0a0a09] transition-colors" style="cursor: pointer;">&times;</button>
-      
-      <p class="section-label mb-6">Brief Projektowy</p>
-      <h2 style="font-family:'Cormorant',serif;font-weight:300;font-size:36px;line-height:1.1;letter-spacing:-.01em;margin-bottom:12px;">Pakiety Wnętrz</h2>
-      <p style="font-size:12px;letter-spacing:.1em;color:#9a9990;line-height:1.8;margin-bottom:40px;">Wypełnij poniższe informacje, abyśmy mogli przygotować wycenę dla Twoich przestrzeni.</p>
-
-      <!-- Formularz -->
-      <form onsubmit="submitModalForm(event)">
-        <input type="hidden" name="Wybrany_Pakiet" value="Pakiety Wnętrz">
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Imię / Nazwa firmy *</label>
-            <input type="text" name="Imie_lub_Firma" class="form-field" style="font-size: 16px; cursor: text;" required>
-          </div>
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">E-mail *</label>
-            <input type="email" name="Email" class="form-field" style="font-size: 16px; cursor: text;" required>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Rodzaj Inwestycji</label>
-            <select name="Rodzaj_inwestycji" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
-              <option value="Dom jednorodzinny">Dom jednorodzinny</option>
-              <option value="Apartament / Mieszkanie">Apartament / Mieszkanie</option>
-              <option value="Przestrzeń komercyjna / Biuro">Przestrzeń komercyjna / Biuro</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Szacowany Metraż (m²) *</label>
-            <input type="number" name="Metraz" class="form-field" style="font-size: 16px; cursor: text;" required>
-          </div>
-        </div>
-
-        <!-- NOWE POLA: Ilość pomieszczeń i Termin -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Ilość pomieszczeń *</label>
-            <input type="number" name="Ilosc_pomieszczen" class="form-field" min="1" style="font-size: 16px; cursor: text;" required>
-          </div>
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Oczekiwany termin</label>
-            <input type="date" name="Termin" class="form-field" style="font-size: 16px; cursor: pointer;">
-          </div>
-        </div>
-
-        <!-- NOWE POLA: Materiały i Oświetlenie zgrupowane razem -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Materiały wyjściowe</label>
-            <select name="Materialy" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
-              <option value="Gotowy model 3D">Gotowy model 3D (SketchUp, AutoCAD itp.)</option>
-              <option value="Rzuty i przekroje 2D">Rzuty i przekroje 2D / PDF</option>
-              <option value="Tylko szkice / zdjęcia">Tylko szkice / zdjęcia referencyjne</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Oświetlenie wizualizacji</label>
-            <select name="Oswietlenie" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
-              <option value="Tylko dzienne">Tylko dzienne (jasne, naturalne)</option>
-              <option value="Dzienne i wieczorne">Dzienne i wieczorne (klimatyczne)</option>
-              <option value="Zdam się na Was">Zdam się na Waszą rekomendację</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="mb-12">
-          <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Styl / Klimat (Link lub opis)</label>
-          <input type="text" name="Styl" class="form-field" placeholder="np. link do moodboardu Pinterest, styl japandi..." style="font-size: 16px; cursor: text;">
-        </div>
-
-        <button type="submit" class="btn-cta w-full flex justify-center modal-submit-btn" style="cursor: pointer;">
-          Wyślij brief →
-        </button>
-        <p class="modal-form-msg mt-6 text-center text-[10px] tracking-widest uppercase hidden"></p>
-        <!-- DOPISEK O 24 GODZINACH -->
-        <p style="text-align:center; font-size:10px; letter-spacing:.15em; color:#9a9990; text-transform:uppercase; margin-top:16px;">
-          Odpowiemy w ciągu 24 godzin
-        </p>
-
-        <p class="modal-form-msg mt-6 text-center text-[10px] tracking-widest uppercase hidden"></p>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL - PAKIET 3 (Deweloperzy) -->
-  <div id="modal-pakiet-3" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 invisible transition-all duration-500" style="cursor: auto;">
-    <!-- Ciemne tło w tle -->
-    <div class="absolute inset-0 bg-[#0a0a09]/70 backdrop-blur-sm" onclick="closeModal('modal-pakiet-3')"></div>
-    
-    <!-- Główne okno -->
-    <div class="bg-[#fafaf8] w-full max-w-2xl max-h-[90vh] overflow-y-auto relative z-10 p-10 md:p-14 border border-[rgba(10,10,9,.1)] scale-95 transition-transform duration-500 modal-content" style="scrollbar-width: none; cursor: auto;">
-      
-      <!-- Przycisk zamykania -->
-      <button onclick="closeModal('modal-pakiet-3')" class="absolute top-6 right-8 text-4xl font-light text-[#9a9990] hover:text-[#0a0a09] transition-colors" style="cursor: pointer;">&times;</button>
-      
-      <p class="section-label mb-6">Brief Projektowy</p>
-      <h2 style="font-family:'Cormorant',serif;font-weight:300;font-size:36px;line-height:1.1;letter-spacing:-.01em;margin-bottom:12px;">Inwestycje Deweloperskie</h2>
-      <p style="font-size:12px;letter-spacing:.1em;color:#9a9990;line-height:1.8;margin-bottom:40px;">Porozmawiajmy o materiałach sprzedażowych. Wypełnij krótki brief, a my przygotujemy kompleksową ofertę.</p>
-
-      <!-- Formularz -->
-      <form onsubmit="submitModalForm(event)">
-        <input type="hidden" name="Wybrany_Pakiet" value="Inwestycje Deweloperskie">
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Imię / Nazwa firmy *</label>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Imię / Firma *</label>
             <input type="text" name="Imie_lub_Firma" class="form-field" style="font-size: 16px; cursor: text;" required>
           </div>
           <div>
@@ -762,63 +727,204 @@
           <div>
             <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Typ inwestycji</label>
             <select name="Typ_inwestycji" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
-              <option value="Osiedle domów / Szeregowce">Osiedle domów / Szeregowce</option>
-              <option value="Blok / Zabudowa wielorodzinna">Blok / Zabudowa wielorodzinna</option>
-              <option value="Pojedynczy dom inwestycyjny">Pojedynczy dom inwestycyjny</option>
+              <option value="Bliźniaki / Szeregowce">Bliźniaki / Szeregowce</option>
+              <option value="Osiedle domów jednorodzinnych">Osiedle domów jednorodzinnych</option>
+              <option value="Budynek wielorodzinny">Budynek wielorodzinny</option>
               <option value="Obiekt komercyjny">Obiekt komercyjny</option>
             </select>
           </div>
           <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Zakres usług</label>
-            <select name="Zakres_uslug" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
-              <option value="Pełen pakiet (Wizualizacje + WWW + Teksty)">Pełen pakiet (Wizualizacje + WWW + Teksty)</option>
-              <option value="Wizualizacje + Strona WWW">Wizualizacje + Strona WWW</option>
-              <option value="Tylko Wizualizacje">Tylko wizualizacje</option>
-            </select>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Liczba lokali / domów *</label>
+            <input type="number" name="Liczba_lokali" class="form-field" min="1" style="font-size: 16px; cursor: text;" required>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
           <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Materiały wyjściowe</label>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Posiadane materiały</label>
             <select name="Materialy" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
-              <option value="Projekt Architektoniczny (PDF/DWG)">Projekt architektoniczny (PDF/DWG)</option>
-              <option value="Model 3D budynku">Model 3D budynku</option>
-              <option value="Tylko koncepcja / rzuty">Tylko koncepcja / szkice</option>
+              <option value="Projekt architektoniczny (PDF / DWG)">Projekt architektoniczny (PDF / DWG)</option>
+              <option value="Gotowy model 3D">Gotowy model 3D budynku</option>
+              <option value="Koncepcja / wstępne rzuty">Koncepcja / wstępne rzuty</option>
             </select>
           </div>
           <div>
-            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Oczekiwany termin</label>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Planowany start sprzedaży</label>
             <input type="date" name="Termin" class="form-field" style="font-size: 16px; cursor: pointer;">
           </div>
         </div>
 
         <div class="mb-12">
-          <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Krótki opis inwestycji (opcjonalnie)</label>
-          <input type="text" name="Opis_inwestycji" class="form-field" placeholder="np. kameralne osiedle 4 bliźniaków..." style="font-size: 16px; cursor: text;">
+          <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Telefon lub dodatkowe informacje</label>
+          <input type="text" name="Dodatkowe_info" class="form-field" placeholder="np. numer telefonu, lokalizacja inwestycji..." style="font-size: 16px; cursor: text;">
         </div>
 
         <button type="submit" class="btn-cta w-full flex justify-center modal-submit-btn" style="cursor: pointer;">
-          Wyślij brief →
+          Wyślij zapytanie →
         </button>
-        <p class="modal-form-msg mt-6 text-center text-[10px] tracking-widest uppercase hidden"></p>
-        <!-- DOPISEK O 24 GODZINACH -->
         <p style="text-align:center; font-size:10px; letter-spacing:.15em; color:#9a9990; text-transform:uppercase; margin-top:16px;">
           Odpowiemy w ciągu 24 godzin
         </p>
-
-        <p class="modal-form-msg mt-6 text-center text-[10px] tracking-widest uppercase hidden"></p>
+        <p class="modal-form-msg mt-4 text-center text-[10px] tracking-widest uppercase hidden"></p>
       </form>
     </div>
   </div>
+
+
+  <!-- MODAL - PAKIET 2 -->
+  <div id="modal-pakiet-2" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 invisible transition-all duration-500" style="cursor: auto;">
+    <div class="absolute inset-0 bg-[#0a0a09]/70 backdrop-blur-sm" onclick="closeModal('modal-pakiet-2')"></div>
+
+    <div class="bg-[#fafaf8] w-full max-w-2xl max-h-[90vh] overflow-y-auto relative z-10 p-10 md:p-14 border border-[rgba(10,10,9,.1)] scale-95 transition-transform duration-500 modal-content" style="scrollbar-width: none; cursor: auto;">
+      <button onclick="closeModal('modal-pakiet-2')" class="absolute top-6 right-8 text-4xl font-light text-[#9a9990] hover:text-[#0a0a09] transition-colors" style="cursor: pointer;">&times;</button>
+
+      <p class="section-label mb-6">Brief Inwestycji</p>
+      <h2 style="font-family:'Cormorant',serif;font-weight:300;font-size:36px;line-height:1.1;letter-spacing:-.01em;margin-bottom:12px;">Pakiet Start Sprzedaży</h2>
+      <p style="font-size:12px;letter-spacing:.1em;color:#9a9990;line-height:1.8;margin-bottom:40px;">Wizualizacje 3D + strona WWW z interaktywnym planem + karty lokali PDF.</p>
+
+      <form onsubmit="submitModalForm(event)">
+        <input type="hidden" name="Wybrany_Pakiet" value="Pakiet Start Sprzedaży (3D + WWW + PDF)">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Imię / Firma *</label>
+            <input type="text" name="Imie_lub_Firma" class="form-field" style="font-size: 16px; cursor: text;" required>
+          </div>
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">E-mail *</label>
+            <input type="email" name="Email" class="form-field" style="font-size: 16px; cursor: text;" required>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Typ inwestycji</label>
+            <select name="Typ_inwestycji" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
+              <option value="Bliźniaki / Szeregowce">Bliźniaki / Szeregowce</option>
+              <option value="Osiedle domów jednorodzinnych">Osiedle domów jednorodzinnych</option>
+              <option value="Budynek wielorodzinny">Budynek wielorodzinny</option>
+              <option value="Inwestycja apartamentowa">Inwestycja apartamentowa</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Liczba lokali / domów *</label>
+            <input type="number" name="Liczba_lokali" class="form-field" min="1" style="font-size: 16px; cursor: text;" required>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Posiadane materiały</label>
+            <select name="Materialy" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
+              <option value="Projekt architektoniczny (PDF / DWG)">Projekt architektoniczny (PDF / DWG)</option>
+              <option value="Gotowy model 3D">Gotowy model 3D budynku</option>
+              <option value="Koncepcja / wstępne rzuty">Koncepcja / wstępne rzuty</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Planowany start sprzedaży</label>
+            <input type="date" name="Termin" class="form-field" style="font-size: 16px; cursor: pointer;">
+          </div>
+        </div>
+
+        <div class="mb-12">
+          <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Telefon lub krótki opis inwestycji</label>
+          <input type="text" name="Opis_inwestycji" class="form-field" placeholder="np. 6 domów pod Krakowem, start w przyszłym miesiącu..." style="font-size: 16px; cursor: text;">
+        </div>
+
+        <button type="submit" class="btn-cta w-full flex justify-center modal-submit-btn" style="cursor: pointer;">
+          Wyślij zapytanie →
+        </button>
+        <p style="text-align:center; font-size:10px; letter-spacing:.15em; color:#9a9990; text-transform:uppercase; margin-top:16px;">
+          Odpowiemy w ciągu 24 godzin
+        </p>
+        <p class="modal-form-msg mt-4 text-center text-[10px] tracking-widest uppercase hidden"></p>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- MODAL - PAKIET 3 -->
+  <div id="modal-pakiet-3" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 invisible transition-all duration-500" style="cursor: auto;">
+    <div class="absolute inset-0 bg-[#0a0a09]/70 backdrop-blur-sm" onclick="closeModal('modal-pakiet-3')"></div>
+
+    <div class="bg-[#fafaf8] w-full max-w-2xl max-h-[90vh] overflow-y-auto relative z-10 p-10 md:p-14 border border-[rgba(10,10,9,.1)] scale-95 transition-transform duration-500 modal-content" style="scrollbar-width: none; cursor: auto;">
+      <button onclick="closeModal('modal-pakiet-3')" class="absolute top-6 right-8 text-4xl font-light text-[#9a9990] hover:text-[#0a0a09] transition-colors" style="cursor: pointer;">&times;</button>
+
+      <p class="section-label mb-6">Brief Inwestycji</p>
+      <h2 style="font-family:'Cormorant',serif;font-weight:300;font-size:36px;line-height:1.1;letter-spacing:-.01em;margin-bottom:12px;">Pełny Launch Premium</h2>
+      <p style="font-size:12px;letter-spacing:.1em;color:#9a9990;line-height:1.8;margin-bottom:40px;">Kompleksowa oprawa: wizualizacje zewnętrzne, wnętrza, strona WWW, karty PDF, copywriting i animacja.</p>
+
+      <form onsubmit="submitModalForm(event)">
+        <input type="hidden" name="Wybrany_Pakiet" value="Pełny Launch Premium">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Imię / Firma *</label>
+            <input type="text" name="Imie_lub_Firma" class="form-field" style="font-size: 16px; cursor: text;" required>
+          </div>
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">E-mail *</label>
+            <input type="email" name="Email" class="form-field" style="font-size: 16px; cursor: text;" required>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Typ inwestycji</label>
+            <select name="Typ_inwestycji" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
+              <option value="Bliźniaki / Szeregowce">Bliźniaki / Szeregowce</option>
+              <option value="Osiedle domów jednorodzinnych">Osiedle domów jednorodzinnych</option>
+              <option value="Budynek wielorodzinny">Budynek wielorodzinny</option>
+              <option value="Inwestycja premium / apartamenty">Inwestycja premium / apartamenty</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Liczba lokali / domów *</label>
+            <input type="number" name="Liczba_lokali" class="form-field" min="1" style="font-size: 16px; cursor: text;" required>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Posiadane materiały</label>
+            <select name="Materialy" class="form-field" style="font-size: 16px; background:transparent; cursor: pointer;">
+              <option value="Projekt architektoniczny (PDF / DWG)">Projekt architektoniczny (PDF / DWG)</option>
+              <option value="Gotowy model 3D">Gotowy model 3D budynku</option>
+              <option value="Koncepcja / wstępne rzuty">Koncepcja / wstępne rzuty</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Planowany start sprzedaży</label>
+            <input type="date" name="Termin" class="form-field" style="font-size: 16px; cursor: pointer;">
+          </div>
+        </div>
+
+        <div class="mb-12">
+          <label style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:8px;">Telefon lub dodatkowe wymagania</label>
+          <input type="text" name="Opis_inwestycji" class="form-field" placeholder="np. telefon kontaktowy, preferowane elementy..." style="font-size: 16px; cursor: text;">
+        </div>
+
+        <button type="submit" class="btn-cta w-full flex justify-center modal-submit-btn" style="cursor: pointer;">
+          Wyślij zapytanie →
+        </button>
+        <p style="text-align:center; font-size:10px; letter-spacing:.15em; color:#9a9990; text-transform:uppercase; margin-top:16px;">
+          Odpowiemy w ciągu 24 godzin
+        </p>
+        <p class="modal-form-msg mt-4 text-center text-[10px] tracking-widest uppercase hidden"></p>
+      </form>
+    </div>
+  </div>
+
+
   <!-- KONTAKT -->
   <section id="kontakt" class="px-10 md:px-16 py-24 md:py-40 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
 
     <div>
       <p class="section-label reveal mb-10">Kontakt</p>
       <h2 class="reveal" style="font-family:'Cormorant',serif;font-weight:300;font-size:clamp(44px,6vw,88px);line-height:.95;letter-spacing:-.02em;margin-bottom:48px;">
-        Zacznijmy<br/>
-        <em style="font-style:italic;">razem</em>
+        Porozmawiajmy<br/>
+        <em style="font-style:italic;">o inwestycji</em>
       </h2>
 
       <div class="reveal" style="transition-delay:.12s;">
@@ -841,14 +947,14 @@
           </a>
         </div>
         <div style="border-bottom:1px solid rgba(10,10,9,.1);padding:18px 0;display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#9a9990;">Lokalizacja</span>
-          <span style="font-family:'Cormorant Garamond',serif;font-size:20px;">Polska</span>
+          <span style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#9a9990;">Obszar działania</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:20px;">Cała Polska</span>
         </div>
       </div>
     </div>
 
     <div class="reveal" style="transition-delay:.18s;">
-      <p style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#9a9990;margin-bottom:36px;">Szybki formularz</p>
+      <p style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#9a9990;margin-bottom:36px;">Szybka wycena</p>
 
       <div data-fs-error style="display:none;margin-bottom:24px;padding:20px;border:1px solid rgba(180,50,50,.2);background:rgba(180,50,50,.03);">
         <p style="font-size:11px;letter-spacing:.1em;color:#a03030;">Wystąpił błąd. Spróbuj ponownie lub napisz bezpośrednio na e-mail.</p>
@@ -888,12 +994,12 @@
 
         <div class="mb-8">
           <label style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:6px;">Imię / Nazwa firmy</label>
-          <input type="text" name="name" placeholder="Jan Kowalski" class="form-field" required />
+          <input type="text" name="name" placeholder="Jan Kowalski / Deweloper Sp. z o.o." class="form-field" required />
         </div>
 
         <div class="mb-8">
           <label style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:6px;">Adres e-mail</label>
-          <input type="email" name="email" placeholder="kontakt@firma.pl" class="form-field" required />
+          <input type="email" name="email" placeholder="biuro@inwestycja.pl" class="form-field" required />
         </div>
 
         <div class="mb-8">
@@ -902,8 +1008,8 @@
         </div>
 
         <div class="mb-12">
-          <label style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:6px;">Wiadomość (opcjonalnie)</label>
-          <textarea name="message" placeholder="Zostaw puste, jeśli chcesz tylko żebyśmy się z Tobą skontaktowali..." class="form-field"></textarea>
+          <label style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#9a9990;display:block;margin-bottom:6px;">Krótki opis inwestycji (opcjonalnie)</label>
+          <textarea name="message" placeholder="Napisz, ile lokali planujesz i kiedy startujesz ze sprzedażą — lub zostaw puste, a oddzwonimy..." class="form-field"></textarea>
         </div>
 
         <div class="flex items-center gap-6 flex-wrap">
@@ -925,8 +1031,9 @@
     <span style="font-family:'Cormorant',serif;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;">Vero Visualisation</span>
     <p style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9a9990;">© 2026 Vero Visualisation. Wszelkie prawa zastrzeżone.</p>
     <ul class="flex gap-8" style="list-style:none;">
-      <li><a href="#portfolio" class="footer-link">Portfolio</a></li>
-      <li><a href="#cennik"  class="footer-link">Cennik</a></li>
+      <li><a href="#case-study" class="footer-link">Case Study</a></li>
+      <li><a href="#zakres" class="footer-link">Zakres</a></li>
+      <li><a href="#cennik" class="footer-link">Pakiety</a></li>
       <li><a href="#kontakt" class="footer-link">Kontakt</a></li>
     </ul>
   </footer>
@@ -958,8 +1065,7 @@
           svg.style.animation = 'none';
           svg.getBoundingClientRect();
           svg.style.animation = 'drawCheck 1.5s 0.2s ease forwards';
-          
-          // SYGNAŁ KONWERSJI DLA GOOGLE ADS:
+
           if (typeof gtag !== 'undefined') {
             gtag('event', 'conversion', {'send_to': 'AW-18132232207/vcgZCPyQ7KUcEI_Qj8ZD'});
           }
@@ -991,25 +1097,23 @@
       link.addEventListener('click', toggleMenu);
     });
 
-   // Cursor
+    // Cursor
     const dot  = document.getElementById('curDot');
     const ring = document.getElementById('curRing');
     let mx=0,my=0,rx=0,ry=0;
-    
+
     document.addEventListener('mousemove', e => {
       mx=e.clientX; my=e.clientY;
-      // Wymuszamy akcelerację sprzętową karty graficznej (zero klatkowania)
       dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
     });
-    
+
     (function tick(){
-      // Zwiększyliśmy mnożnik z .11 na .4 (kółko reaguje 4x szybciej na ruch)
-      rx+=(mx-rx)*.4; 
+      rx+=(mx-rx)*.4;
       ry+=(my-ry)*.4;
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
       requestAnimationFrame(tick);
     })();
-    
+
     document.querySelectorAll('a,button,input,textarea,select').forEach(el=>{
       el.addEventListener('mouseenter',()=>{ dot.classList.add('hover'); ring.classList.add('hover'); });
       el.addEventListener('mouseleave',()=>{ dot.classList.remove('hover'); ring.classList.remove('hover'); });
@@ -1036,65 +1140,14 @@
       @keyframes drawCheck { to { stroke-dashoffset: 0; } }
     `;
     document.head.appendChild(style);
-    // --- SKRYPT SLIDERA PORTFOLIO ---
-    const track = document.getElementById('sliderTrack');
-    const btnPrev = document.getElementById('btnPrev');
-    const btnNext = document.getElementById('btnNext');
 
-    if(btnPrev && btnNext && track) {
-      // Obsługa strzałek
-      btnNext.addEventListener('click', () => {
-        track.scrollBy({ left: window.innerWidth > 768 ? 600 : 300, behavior: 'smooth' });
-      });
-      btnPrev.addEventListener('click', () => {
-        track.scrollBy({ left: window.innerWidth > 768 ? -600 : -300, behavior: 'smooth' });
-      });
-
-      // Obsługa przeciągania myszką (Drag to scroll)
-      let isDown = false;
-      let startX;
-      let scrollLeft;
-
-      track.addEventListener('mousedown', (e) => {
-        isDown = true;
-        track.classList.remove('cursor-grab');
-        track.classList.add('cursor-grabbing');
-        // Wyłączamy smooth scrolling na czas ciągnięcia, żeby kursor nie "ślizgał się"
-        track.style.scrollBehavior = 'auto'; 
-        startX = e.pageX - track.offsetLeft;
-        scrollLeft = track.scrollLeft;
-      });
-
-      track.addEventListener('mouseleave', () => {
-        isDown = false;
-        track.classList.remove('cursor-grabbing');
-        track.classList.add('cursor-grab');
-        track.style.scrollBehavior = 'smooth';
-      });
-
-      track.addEventListener('mouseup', () => {
-        isDown = false;
-        track.classList.remove('cursor-grabbing');
-        track.classList.add('cursor-grab');
-        track.style.scrollBehavior = 'smooth';
-      });
-
-      track.addEventListener('mousemove', (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const x = e.pageX - track.offsetLeft;
-        const walk = (x - startX) * 2; // Prędkość ciągnięcia (x2)
-        track.scrollLeft = scrollLeft - walk;
-      });
-    }
-    // --- SKRYPTY DLA MODALI (CENNIK) ---
+    // Modale
     function openModal(id) {
       const modal = document.getElementById(id);
       modal.classList.remove('invisible', 'opacity-0');
       modal.querySelector('.modal-content').classList.remove('scale-95');
-      document.body.style.overflow = 'hidden'; // Blokuje scrollowanie strony w tle
-      
-      // Wyłączenie custom kursora na czas wypisywania formularza
+      document.body.style.overflow = 'hidden';
+
       document.getElementById('curDot').style.display = 'none';
       document.getElementById('curRing').style.display = 'none';
     }
@@ -1105,29 +1158,25 @@
       modal.querySelector('.modal-content').classList.add('scale-95');
       setTimeout(() => {
         modal.classList.add('invisible');
-        document.body.style.overflow = ''; // Przywraca scrollowanie
-        
-        // Włączenie custom kursora z powrotem
+        document.body.style.overflow = '';
         document.getElementById('curDot').style.display = 'block';
         document.getElementById('curRing').style.display = 'block';
       }, 500);
     }
 
-    /// Wysyłanie formularza z modala
+    // Wysyłanie formularza z modala
     async function submitModalForm(e) {
       e.preventDefault();
       const form = e.target;
       const btn = form.querySelector('.modal-submit-btn');
       const msg = form.querySelector('.modal-form-msg');
-      const modalId = form.closest('.fixed').id;
-      
+
       btn.textContent = 'Wysyłanie...';
       btn.disabled = true;
 
       const formData = new FormData(form);
 
       try {
-        // 1. GŁÓWNA WYSYŁKA DO CIEBIE (Formspree zostaje!)
         const res = await fetch('https://formspree.io/f/meevzvzk', {
           method: 'POST',
           body: formData,
@@ -1135,30 +1184,17 @@
         });
 
         if (res.ok) {
-          
-          // 2. CICHY ASYSTENT DLA E-BOOKA (Tylko dla Pakietu Wnętrz)
-          if (formData.get('Wybrany_Pakiet') === 'Pakiety Wnętrz') {
-            fetch('https://hook.eu1.make.com/zo4wxk15os7j19wagnqp0ouw8lpm5o7f', {
-              method: 'POST',
-              body: formData
-            }).catch(console.error); // Działa w tle, nie blokuje strony
-          }
-
-          msg.textContent = 'Brief wysłany. Odezwiemy się wkrótce!';
+          msg.textContent = 'Przekierowywanie...';
           msg.classList.remove('hidden');
           msg.style.color = '#0a0a09';
           form.reset();
-          
+
           if (typeof gtag !== 'undefined') {
             gtag('event', 'conversion', {'send_to': 'AW-18132232207/vcgZCPyQ7KUcEI_Qj8ZD'});
           }
-          
-          // Zmieniamy wiadomość na "Przekierowywanie..."
-          msg.textContent = 'Przekierowywanie...';
-          
-          // Przekierowanie na stronę dziękujemy (opóźnienie 800ms, aby tag Google zdążył wysłać dane)
+
           setTimeout(() => {
-              window.location.href = '/dziekujemy';
+            window.location.href = '/dziekujemy';
           }, 800);
         } else {
           throw new Error('Błąd formularza');
@@ -1168,7 +1204,7 @@
         msg.classList.remove('hidden');
         msg.style.color = '#a03030';
       } finally {
-        btn.textContent = 'Wyślij brief →';
+        btn.textContent = 'Wyślij zapytanie →';
         btn.disabled = false;
       }
     }
