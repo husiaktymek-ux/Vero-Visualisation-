@@ -11,7 +11,7 @@
 {
  const k=new URLSearchParams(location.search).get('karta');
  if(k&&/^[1-3][AB]$/.test(k)){
-  const pdf='nowa%20karta'+k+'.pdf';
+  const pdf='Jarzebinowe%20Karta%20Domu%20'+k+'.pdf';
   if(matchMedia('(pointer: coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
    location.replace(pdf);
   }else{
