@@ -181,8 +181,10 @@ footer .logo img{height:36px}
 /* Map hotspots & SVG plots: Staging + Spring Exaggeration + Squash on press */
 .map-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .map{position:relative;min-width:720px;overflow:hidden;border-radius:2px}
-.map>img{width:100%;height:auto;aspect-ratio:16/9;display:block}
+.map picture{display:block;width:100%}
+.map picture img{width:100%;height:auto;aspect-ratio:16/9;display:block}
 .map svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.map .svg-mob{display:none}
 .map polygon{fill:rgba(255,255,255,0);cursor:pointer;stroke:transparent;stroke-width:4px;transition:fill .32s var(--ease-out),stroke .32s var(--ease-out)}
 .map polygon:hover,.map polygon.hov{stroke:#fff}
 .map polygon.status-dost:hover,.map polygon.status-dost.hov{fill:rgba(76,175,80,.28)}
@@ -192,7 +194,7 @@ footer .logo img{height:36px}
 .map polygon.status-dost.wybrany{fill:rgba(76,175,80,.45);stroke:#4A6B35}
 .map polygon.status-rez.wybrany{fill:rgba(255,238,0,.58);stroke:#FFEE00}
 .hs{
- position:absolute;z-index:2;transform:translate(-50%,-50%) scale(1);
+ position:absolute;left:var(--x);top:var(--y);z-index:2;transform:translate(-50%,-50%) scale(1);
  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;
  border-radius:999px;border:0;background:#fff;color:var(--ink);
  font:600 15px Inter,sans-serif;cursor:pointer;
@@ -337,8 +339,11 @@ footer .credit a:hover{color:var(--acc);text-underline-offset:6px}
  .shot:first-child img,.shot:nth-child(3) img,.shot:nth-child(4) img,.shot:nth-child(5) img{object-fit:cover;object-position:50% 50% !important}
  .map-scroll{overflow:visible;margin:0 calc(-1 * var(--m))}
  .map{min-width:0;width:100%}
- .map polygon{stroke-width:6px}
- .hs{width:26px;height:26px;min-height:0;padding:0;justify-content:center;gap:0;font-size:11px;font-weight:700;border:1.5px solid #fff;background:var(--acc);color:#fff}
+ .map picture img{aspect-ratio:auto}
+ .map .svg-desk{display:none}
+ .map .svg-mob{display:block}
+ .map .svg-mob polygon{vector-effect:non-scaling-stroke;stroke-width:2px}
+ .hs{left:var(--mx);top:var(--my);width:32px;height:32px;min-height:0;padding:0;justify-content:center;gap:0;font-size:12px;font-weight:700;border:1.5px solid #fff;background:var(--acc);color:#fff}
  .hs .dot,.hs small{display:none !important}
  .hs.res{background:#FFEE00;color:var(--ink)}
  .intro{grid-template-columns:1fr;gap:24px}
@@ -435,14 +440,25 @@ footer .credit a:hover{color:var(--acc);text-underline-offset:6px}
 <div class="wrap">
 <div class="head rv"><div><p class="k">Plan osiedla</p><h2 class="h2" style="margin-top:12px">Wybierz <em>działkę</em></h2></div><p>Kliknij dom na wizualizacji, żeby zobaczyć jego cenę i kartę domu. Bliźniak 1 (domy 1A i 1B) jest najbliżej, bliźniak 3 najdalej.</p></div>
 <div class="map-scroll rv" style="--d:100ms"><div class="map" id="map">
+<picture>
+<source media="(max-width: 860px)" srcset="telefonwybór.jfif">
 <img src="osiedle-1440.webp" srcset="osiedle-800.webp 800w, osiedle-1440.webp 1440w, osiedle-2200.webp 2200w" sizes="100vw" alt="Osiedle Jarzębinowe z lotu ptaka: trzy budynki bliźniacze, sześć domów z ogrodami od strony łąki" loading="lazy" decoding="async">
-<svg viewBox="0 0 2000 1125" preserveAspectRatio="none" aria-hidden="true">
+</picture>
+<svg class="svg-desk" viewBox="0 0 2000 1125" preserveAspectRatio="none" aria-hidden="true">
 <polygon data-go="1A" class="status-dost" points="2000,556.3 1998.8,555.3 1781.7,499.4 1779.6,499.9 1721.8,566.7 1577.8,528.3 1506.4,708.6 1498.6,825.3 1421.9,913.7 1745.8,1015.6 1757.9,1018.8 1999,683.1 2000,679.8" />
 <polygon data-go="1B" class="status-dost" points="1779.6,498.9 1502.5,427.4 1437.9,490.5 1372.7,473.7 1316.6,610.9 1110.1,815.4 1421.3,913.7 1498,825.3 1505.9,708.6 1576.7,528.9 1577.8,527.8 1581.4,528.3 1721.8,566.2 1775.9,504.1" />
 <polygon data-go="2A" class="status-dost" points="1501.5,427.4 1239.7,359.7 1169.3,420.7 1165.6,418 979,368.6 905.5,536.3 907.1,647.2 818.2,724 1109.5,815.4 1316,610.9 1368.5,481.6 1372.7,473.2 1437.9,490" />
 <polygon data-go="2B" class="status-dost" points="1239.2,359.7 991.6,296.1 918.5,352.4 799.7,320.8 726.2,483.3 726.7,499.6 545.9,638.4 817.7,724 906.5,647.2 904.9,536.3 979,368.1 1165.6,417.5 1169.3,420.1" />
 <polygon data-go="3A" class="status-rez" points="290.8,558 545.3,638.4 726.2,499.6 725.6,483.3 799.7,320.3 918.5,351.8 990,297.2 991.1,295.6 757.6,235.7 664.1,300.4 619.4,272.5 454.3,228.4 379.7,384.5 388.6,490.7" />
 <polygon data-go="3B" class="status-dost" points="454.3,228.4 536.3,178.4 757.1,235.7 664.1,299.8 619.4,272 454.3,228.4 296.1,186.4 221.4,338.3 225.1,373.5 51.1,482.8 287.7,557.4 291.4,557.4 388.1,490.7 379.2,384.5" />
+</svg>
+<svg class="svg-mob" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+<polygon data-go="3B" class="status-dost" points="153,187 248,181 333,154 425,170 670,155 702,240 450,255 447,235 349,215 264,244 268,268 170,274" />
+<polygon data-go="3A" class="status-rez" points="170,274 268,268 264,244 349,215 447,235 450,255 702,240 738,332 482,350 383,346 290,361 187,368" />
+<polygon data-go="2B" class="status-dost" points="187,368 290,361 383,346 482,350 738,332 775,432 506,450 502,434 399,417 308,444 312,461 206,469" />
+<polygon data-go="2A" class="status-dost" points="206,469 312,461 308,444 399,417 502,434 506,450 775,432 815,538 226,577" />
+<polygon data-go="1B" class="status-dost" points="226,577 815,538 860,650 571,671 568,660 462,651 356,671 359,686 248,694" />
+<polygon data-go="1A" class="status-dost" points="248,694 359,686 356,671 462,651 568,660 571,671 860,650 908,772 272,818" />
 </svg>
 </div></div>
 <p class="k" style="margin-top:14px">Wizualizacja poglądowa. Położenie punktów orientacyjne.</p>
@@ -563,17 +579,17 @@ const syncVH=()=>{
 document.documentElement.style.setProperty('--vh',(lockedH*.01)+'px');
 
 const houses=[
- {id:'1A',x:84,y:60,price:'899 000 zł',m2:'7 532,47 zł/m²',free:true,note:'Skrajny od zachodu'},
- {id:'1B',x:72,y:60,price:'879 000 zł',m2:'7 364,89 zł/m²',free:true,note:''},
- {id:'2A',x:54,y:46,price:'879 000 zł',m2:'7 364,89 zł/m²',free:true,note:''},
- {id:'2B',x:43,y:46,price:'879 000 zł',m2:'7 364,89 zł/m²',free:true,note:''},
- {id:'3A',x:29,y:33,price:'899 000 zł',m2:'7 532,47 zł/m²',free:false,note:''},
- {id:'3B',x:17,y:30,price:'929 000 zł',m2:'7 783,83 zł/m²',free:true,note:'Skrajny od wschodu, widok na łąkę'}];
+ {id:'1A',x:84,y:60,mx:41.8,my:69.8,price:'899 000 zł',m2:'7 532,47 zł/m²',free:true,note:'Skrajny od zachodu'},
+ {id:'1B',x:72,y:60,mx:39.8,my:61.5,price:'879 000 zł',m2:'7 364,89 zł/m²',free:true,note:''},
+ {id:'2A',x:54,y:46,mx:36.2,my:46,price:'879 000 zł',m2:'7 364,89 zł/m²',free:true,note:''},
+ {id:'2B',x:43,y:46,mx:34.5,my:39,price:'879 000 zł',m2:'7 364,89 zł/m²',free:true,note:''},
+ {id:'3A',x:29,y:33,mx:31.5,my:25.5,price:'899 000 zł',m2:'7 532,47 zł/m²',free:false,note:''},
+ {id:'3B',x:17,y:30,mx:29.8,my:19.3,price:'929 000 zł',m2:'7 783,83 zł/m²',free:true,note:'Skrajny od wschodu, widok na łąkę'}];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sel=document.getElementById('h'), tb=document.querySelector('#pt tbody'), map=document.getElementById('map');
 const card=id=>`?karta=${id}`;
 tb.innerHTML=houses.map(h=>`<tr id="dom-${h.id}"><td><span class="id">${h.id}</span></td><td data-m>119,35 m²</td><td data-m>ok. 371 m²</td><td><span class="pr">${h.price}</span></td><td class="k">${h.m2}</td><td><span class="st"><i class="dot${h.free?'':' res'}"></i>${h.free?'Wolny':'Rezerwacja'}</span>${h.note?`<span class="k" style="display:block">${h.note}</span>`:''}</td><td><span class="acts"><a class="btn dark-b" href="${card(h.id)}" target="_blank" rel="noopener">Karta domu (PDF)</a><a class="btn fill" href="#kontakt" data-h="${h.id}">Zapytaj</a></span></td></tr>`).join('');
-map.insertAdjacentHTML('beforeend',houses.map(h=>`<button type="button" class="hs${h.free?'':' res'}" style="left:${h.x}%;top:${h.y}%" data-go="${h.id}" aria-label="Dom ${h.id}, ${h.free?'wolny':'rezerwacja'}, ${h.price}"><i class="dot${h.free?'':' res'}"></i>${h.id}<small>${h.price}</small></button>`).join(''));
+map.insertAdjacentHTML('beforeend',houses.map(h=>`<button type="button" class="hs${h.free?'':' res'}" style="--x:${h.x}%;--y:${h.y}%;--mx:${h.mx}%;--my:${h.my}%" data-go="${h.id}" aria-label="Dom ${h.id}, ${h.free?'wolny':'rezerwacja'}, ${h.price}"><i class="dot${h.free?'':' res'}"></i>${h.id}<small>${h.price}</small></button>`).join(''));
 map.addEventListener('mouseover',e=>{
  const b=e.target.closest('[data-go]');
  map.querySelectorAll('.hov').forEach(el=>el.classList.remove('hov'));
